@@ -1,4 +1,4 @@
-# OneTrip Backend
+# Travel Mates Backend
 
 Spring Boot 4.1 · Java 21 · Spring Data JPA · MySQL 8 · Spring Security (JWT — T-001/T-002) · hosted on Railway
 

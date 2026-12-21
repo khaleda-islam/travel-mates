@@ -22,7 +22,7 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "OneTrip",
+  title: "Travel Mates",
   description: "Plan group trips, split costs and share photos in one place.",
 };
 

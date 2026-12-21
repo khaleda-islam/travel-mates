@@ -1,4 +1,4 @@
-# OneTrip — Iteration 1 Planning & Workload Allocation
+# Travel Mates — Iteration 1 Planning & Workload Allocation
 
 **Sprint Window:** Iteration 1 (Weeks 4–7) | **Formal Milestone Due:** October 25, 2026  
 **Methodology:** Specification-Driven Development (SDD) & AI-First Gitflow Workflow  
@@ -129,10 +129,3 @@ All team members must adhere to the following workflow when developing assigned 
 
 ---
 
-## 5. Friday In-Class Demonstration & Questions (For Prof)
-
-### What to Demonstrate in Class:
-
-- [x] GitHub repository containing the committed `/specs` directory and `.copilot` / `.claude` agent configurations.
-- [x] GitHub Project Board populated with MoSCoW-prioritized stories and 12-hour per developer allocations.
-- [x] Gitflow branch setup (`main`, `develop`) and localized dev environments.

@@ -26,7 +26,7 @@ export function useRevokeInvite(tripId: string) {
 // Plain-language reason an invite action failed. Never shows status codes.
 export function describeInviteError(error: unknown): string {
   if (isAxiosError(error)) {
-    if (!error.response) return "We couldn't reach OneTrip. Check your connection and try again."
+    if (!error.response) return "We couldn't reach Travel Mates. Check your connection and try again."
     if (error.response.status === 401) return 'Your session has ended. Log in again to continue.'
     if (error.response.status === 403) return 'Only the trip organizer can manage the invite link.'
     if (error.response.status === 404) return "We couldn't find this trip."

@@ -247,7 +247,7 @@ describe('CreateTripModal', () => {
     await userEvent.type(screen.getByLabelText('Trip name'), 'Lisbon')
     await userEvent.click(screen.getByRole('button', { name: 'Create trip' }))
 
-    expect(await screen.findByRole('alert')).toHaveTextContent("We couldn't reach OneTrip")
+    expect(await screen.findByRole('alert')).toHaveTextContent("We couldn't reach Travel Mates")
     expect(screen.getByLabelText('Trip name')).toHaveValue('Lisbon')
   })
 })

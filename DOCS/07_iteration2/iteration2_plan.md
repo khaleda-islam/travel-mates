@@ -1,7 +1,6 @@
-# OneTrip — Iteration 2 Execution & Workload Distribution (Updated)
+# Travel Mates — Iteration 2 Execution & Workload Distribution (Updated)
 
 **Sprint Window:** Iteration 2 (Nov. 16 – Nov. 29, 2026)  
-**Key Checkpoints:** Nov. 21 (Prof. Luiz Parente Progress Report & Live Demo) | Nov. 29 (Final Submission)  
 **Methodology:** Specification-Driven Development (SDD) & AI-First Gitflow Workflow  
 **Estimation Rule:** 1 Story Point = 1 Ideal Hour of Work *(Target: ~10–12 Ideal Hours/Developer)*
 
@@ -84,24 +83,3 @@ To guarantee a working, test-verified build by Nov. 29, the team is closing the 
   *Total Assigned:* **12 hrs**
 
 ---
-
-## 3. Execution & Test-Coverage Matrix (Nov. 21 Demo Checklist)
-
-Prof. Parente requires passing automated tests for every story marked complete. Each owner must confirm their test files before **Thursday, Nov. 20 at 8:00 PM**:
-
-| Story ID         | Feature                      | Owner             | Branch Name                  | Automated Test File (JUnit 5 / Jest)                                                      | Demo Status              |
-| :--------------- | :--------------------------- | :---------------- | :--------------------------- | :---------------------------------------------------------------------------------------- | :----------------------- |
-| **US-001 / 002** | Auth & JWT Login             | Isabella          | `main` *(Merged)*            | `AuthControllerTest.java` / `AuthForm.test.tsx`                                           | **Ready**                |
-| **US-003 / 007** | Trip Workspace & Auth Guard  | Ifeanyi           | `main` *(Merged)*            | `WorkspaceSecurityServiceTest.java` / `TripControllerTest.java`                           | **Ready**                |
-| **US-004 / 005** | Invite Links & Join Flow     | Khaleda           | `develop` *(Verify)*         | `InviteServiceTest.java` / `InviteJoinServiceTest.java` / `InviteJoinControllerTest.java` | **Verify Frontend Test** |
-| **US-008 / 010** | Equal-Split Expense & Ledger | Ifeanyi           | `feature/US-008-expenses`    | `ExpenseServiceTest.java` / `ExpenseControllerTest.java` / `BalanceServiceTest.java`      | **Ready**                |
-| **US-012**       | Greedy Settle-Up Engine      | Ifeanyi / Fatimah | `feature/US-012-settlements` | `SettlementServiceTest.java` / `SettlementControllerTest.java` *(+ Jest TBD)*             | **Backend + UI Ready**   |
-| **US-013**       | Calendar & Responsive Grid   | Isabella          | `develop` *(Verify)*         | `CalendarView.test.tsx` / `CalendarControllerTest.java`                                   | **In Progress**          |
-| **US-016 / 017** | Cloud Upload & Lightbox      | Olamilekan        | `feature/US-016-media`       | `MediaServiceTest.java` / `Gallery.test.tsx`                                              | **To Do**                |
-
----
-
-## 4. Two-Step Sprint Rules (Nov. 16 – Nov. 29)
-
-1. **Nov. 16 – Nov. 20 (Finish Carryover US and Tasks):** Any team member with a carryover task (`T-008`, `T-011`, `T-015`, `T-016`, `T-017`) should start immediately. Once finished, create a pull request and merge into `develop` only after automated tests pass.
-2. **One Story / One Branch / Spec-First:** Prompt Cursor/Copilot against the exact `/specs/US-xxx.md` file on a dedicated `feature/US-xxx-<slug>` branch. Open a PR into `develop` as soon as tests pass so `develop` stays deployable on Vercel/Railway at all times.

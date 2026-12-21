@@ -277,7 +277,7 @@ describe('Add event with a shared cost (US-014)', () => {
     await userEvent.selectOptions(within(dialog).getByLabelText('Paid by'), 'm-ana')
 
     await submit(dialog)
-    expect(await within(dialog).findByRole('alert')).toHaveTextContent("We couldn't reach OneTrip")
+    expect(await within(dialog).findByRole('alert')).toHaveTextContent("We couldn't reach Travel Mates")
     await submit(dialog)
 
     await waitFor(() => expect(post).toHaveBeenCalledTimes(2))

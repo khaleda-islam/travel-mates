@@ -1,9 +1,9 @@
 ---
 name: onetrip-frontend-nextjs
-description: "Use when writing or reviewing OneTrip frontend code under Frontend/: Next.js 16 App Router pages, React 19 components, TanStack Query hooks, the shared Axios client, auth/session handling, invite-context preservation, mobile-first Tailwind UI, accessibility and Jest/React Testing Library tests."
+description: "Use when writing or reviewing Travel Mates frontend code under Frontend/: Next.js 16 App Router pages, React 19 components, TanStack Query hooks, the shared Axios client, auth/session handling, invite-context preservation, mobile-first Tailwind UI, accessibility and Jest/React Testing Library tests."
 ---
 
-# OneTrip frontend conventions (Next.js 16, React 19, TypeScript, Tailwind 4)
+# Travel Mates frontend conventions (Next.js 16, React 19, TypeScript, Tailwind 4)
 
 **Before any frontend change** read `Frontend/AGENTS.md` and the relevant guide in `Frontend/node_modules/next/dist/docs/` (Next.js 16 differs from older versions). Run `npm install` first if `node_modules` is missing.
 

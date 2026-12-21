@@ -1,4 +1,4 @@
-# Implementation Plan: OneTrip Iteration 1 MVP
+# Implementation Plan: Travel Mates Iteration 1 MVP
 _Spec version: 1.0 | Plan version: 1.0 | Owner: Team 6 (COMP313 Capstone Team) — PBAC Lead (Ifeanyi Njoku) | Status: Draft_
 _Spec: [specs.md](specs.md)_
 

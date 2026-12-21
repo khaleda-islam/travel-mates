@@ -1,4 +1,4 @@
-# OneTrip Frontend
+# Travel Mates Frontend
 
 Next.js 16 (App Router, React 19) · TypeScript · Tailwind CSS 4 · TanStack Query + Axios · Jest · hosted on Vercel
 

@@ -95,7 +95,7 @@ describe('InvitePanel (US-004)', () => {
     await userEvent.click(screen.getByRole('button', { name: 'Create invite link' }))
     await userEvent.click(await screen.findByRole('button', { name: 'Make a new link' }))
 
-    expect(await screen.findByRole('alert')).toHaveTextContent("We couldn't reach OneTrip")
+    expect(await screen.findByRole('alert')).toHaveTextContent("We couldn't reach Travel Mates")
     expect(screen.getByLabelText(/Invite link/)).toHaveValue(link.inviteUrl)
   })
 })

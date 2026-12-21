@@ -30,7 +30,7 @@ function describeCreateError(error: unknown) {
     if (status === 400 && typeof message === 'string' && message) return message
     if (status === 403) return 'Only members of this trip can add expenses.'
     if (status === 404) return 'The person who paid is no longer on this trip. Refresh and pick someone else.'
-    if (!error.response) return "We couldn't reach OneTrip. Check your connection and try again. Your details are still here."
+    if (!error.response) return "We couldn't reach Travel Mates. Check your connection and try again. Your details are still here."
   }
   return 'Something went wrong on our side. Your details are still here, so try again in a moment.'
 }

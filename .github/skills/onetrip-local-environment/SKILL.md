@@ -1,9 +1,9 @@
 ---
 name: onetrip-local-environment
-description: "Use when setting up, running, stopping or troubleshooting the OneTrip project on a developer machine: Java 21, Node, Docker MySQL, Mailpit, JWT_SECRET, backend and frontend start commands, port 3306 conflicts, verification emails, running tests."
+description: "Use when setting up, running, stopping or troubleshooting the Travel Mates project on a developer machine: Java 21, Node, Docker MySQL, Mailpit, JWT_SECRET, backend and frontend start commands, port 3306 conflicts, verification emails, running tests."
 ---
 
-# OneTrip local environment (Windows / PowerShell)
+# Travel Mates local environment (Windows / PowerShell)
 
 Full guide: `DOCS/06_project_setup_guide/06_project_setup_guide.md`. Do not duplicate it; use this as the quick reference.
 

@@ -21,7 +21,7 @@ import org.springframework.web.cors.CorsConfigurationSource;
 import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
 
 /**
- * Spring Security configuration for OneTrip.
+ * Spring Security configuration for Travel Mates.
  *
  * T-001: Configure BCrypt password hashing.
  * T-002: Add JWT authentication and protect API endpoints.

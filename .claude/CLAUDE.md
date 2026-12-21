@@ -1,4 +1,4 @@
-# OneTrip Claude Project Instructions
+# Travel Mates Claude Project Instructions
 
 Use `.github/copilot-instructions.md` as the canonical project guidance for Claude, Copilot, and other AI agents working in this repository.
 

@@ -35,10 +35,10 @@ public class VerificationEmailService {
 
         message.setFrom(senderAddress);
         message.setTo(email);
-        message.setSubject("Verify your OneTrip account");
+        message.setSubject("Verify your Travel Mates account");
 
         message.setText(
-                "Welcome to OneTrip!\n\n"
+                "Welcome to Travel Mates!\n\n"
                 + "Please verify your email address by visiting:\n"
                 + verificationLink
                 + "\n\nIf you did not create this account, "

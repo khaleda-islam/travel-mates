@@ -38,7 +38,7 @@ export function VerifyEmail() {
   return (
     <AuthShell>
       <main className="flex flex-col gap-6">
-        <p className={kicker}>OneTrip / Verify</p>
+        <p className={kicker}>Travel Mates / Verify</p>
         <h1 className="-mt-2 font-display text-4xl font-bold tracking-tight">{verification.isSuccess ? 'Email verified' : 'Verify your email'}</h1>
         {verification.isSuccess ? (
           <p role="status" className={`${card} flex items-start gap-3 p-5`}>

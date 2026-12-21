@@ -13,7 +13,7 @@ export function AuthShell({ children }: { children: ReactNode }) {
           className="inline-flex min-h-11 items-center gap-2 self-start font-mono text-xs uppercase tracking-[0.14em] text-ink-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink-foreground"
         >
           <Icon name="send" className="size-4" />
-          OneTrip
+          Travel Mates
         </Link>
         <p className="max-w-sm font-display text-3xl leading-[1.1] font-bold tracking-tight sm:text-4xl lg:text-[2.6rem]">
           Travel together, planned together.

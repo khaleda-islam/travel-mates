@@ -1,4 +1,4 @@
-# Domain Model: OneTrip Iteration 1
+# Domain Model: Travel Mates Iteration 1
 _Version: 1.0 | Status: Draft | Implements: US-001–US-005, US-007, US-008, US-010, US-013, US-016, US-017_
 
 ## Aggregate boundaries

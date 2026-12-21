@@ -1,6 +1,6 @@
-# OneTrip iteration-one deployment: Railway only
+# Travel Mates iteration-one deployment: Railway only
 
-This guide deploys the `iteration1deployment` branch of `T6-COMP313/OneTrip`.
+This guide deploys the `iteration1deployment` branch of `khaleda-islam/travel-mates`.
 All four services run in **one Railway project and environment**. The assessor
 opens the frontend HTTPS URL; nothing runs on your laptop after deployment.
 
@@ -54,10 +54,10 @@ require a repository administrator. Do not paste tokens into source files.
 
 1. Sign in at <https://railway.com> using GitHub.
 2. Check the account's trial status/credit and any verification requirements.
-3. Create an **Empty Project**, named `OneTrip Iteration 1`.
+3. Create an **Empty Project**, named `Travel Mates Iteration 1`.
 4. Use its `production` environment for all four services below.
 5. Under project/workspace usage, enable available usage alerts or spending limits.
-6. Authorize Railway's GitHub app for `T6-COMP313/OneTrip`. If the repository is
+6. Authorize Railway's GitHub app for `khaleda-islam/travel-mates`. If the repository is
    missing, ask the organization owner to approve access to that repository.
 
 Trial credit is shared by all services, not granted separately per service.
@@ -116,7 +116,7 @@ the identical image later; `latest` can change on a future pull.
 
 ## 6. Deploy the backend
 
-1. Add a service from **GitHub Repo → T6-COMP313/OneTrip**. Name it `backend`.
+1. Add a service from **GitHub Repo → khaleda-islam/travel-mates**. Name it `backend`.
 2. Set the source branch to **iteration1deployment**.
 3. Set **Root Directory** to `/Backend`. If an initial automatic build fails
    before this is set, correct the setting and deploy again.
@@ -255,7 +255,7 @@ Record the test date, URLs, deployment commit, and screenshots for the assignmen
 Supply the frontend URL as the main deployed application link. Include:
 
 ```text
-OneTrip iteration 1
+Travel Mates iteration 1
 Application: https://YOUR_FRONTEND_DOMAIN
 Demo inbox: https://YOUR_MAILPIT_DOMAIN
 Email verification: messages are captured in the demo inbox, not sent to Gmail.

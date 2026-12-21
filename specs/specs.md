@@ -1,4 +1,4 @@
-# OneTrip Iteration 1 MVP Spec
+# Travel Mates Iteration 1 MVP Spec
 _Version: 1.0 | Owner: Team 6 (COMP313 Capstone Team) — PBAC Lead (Ifeanyi Njoku) | Status: Draft | Last Updated: 2026-10-15_
 
 ## 1. Problem Statement
@@ -451,11 +451,11 @@ The browser is an untrusted client. It communicates over TLS with the backend AP
 
 ```mermaid
 C4Context
-  title OneTrip Iteration 1 — System Context
+  title Travel Mates Iteration 1 — System Context
   Person(org, "Trip Organizer", "Creates trips and manages invitations")
   Person(member, "Trip Member", "Logs expenses, events, and media")
   Person(nta, "Non-Technical Attendee", "Joins and browses on mobile")
-  System(app, "OneTrip Web App", "Next.js frontend plus Spring Boot REST API")
+  System(app, "Travel Mates Web App", "Next.js frontend plus Spring Boot REST API")
   System_Ext(db, "Managed MySQL", "Trip and ledger metadata")
   System_Ext(storage, "Cloudinary/S3", "Direct media binary storage")
   System_Ext(mail, "Resend/SMTP", "Verification and invitation mail")
@@ -473,7 +473,7 @@ The frontend contains route/layout, feature components, API client, JWT storage,
 
 ```mermaid
 C4Component
-  title OneTrip Iteration 1 — Internal Components
+  title Travel Mates Iteration 1 — Internal Components
   Container_Boundary(frontend, "Frontend") {
     Component(ui, "Responsive UI", "Next.js/React/Tailwind", "Auth, trips, budget, calendar, gallery")
     Component(apiClient, "API Client", "Axios/TanStack Query", "Versioned REST calls and cache")

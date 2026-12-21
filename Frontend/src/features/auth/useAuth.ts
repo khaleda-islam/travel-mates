@@ -26,7 +26,7 @@ export function useLogin() {
 export function describeAuthError(error: unknown, registering: boolean): string {
   if (isAxiosError(error)) {
     const status = error.response?.status
-    if (!error.response) return "We couldn't reach OneTrip. Check your connection and try again."
+    if (!error.response) return "We couldn't reach Travel Mates. Check your connection and try again."
     if (status === 409 && registering) return 'This email already has an account. Log in instead.'
     if (status === 401) return 'That email and password do not match. Check for typing mistakes and try again.'
     if (status === 403) return 'Verify your email using the link sent when you registered, then log in.'

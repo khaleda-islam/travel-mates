@@ -6,7 +6,7 @@ This document defines all distinct user roles and personas that will interact wi
 
 ---
 
-## [User Role 1: Trip Organizer]
+## User Role 1: Trip Organizer
 
 **Role Identifier:** \[ORG\]  
 **Description:** Organizing a group trip already takes real effort, from logging expenses, coordinating events, and constantly chasing people down for payments, RSVPs, and itinerary decisions across scattered spreadsheets, chats, and apps. The Organizer carries most of this burden alone. What they want is a single, unified workspace where expenses, events, photos, and trip details live together, so the group stays accountable without them having to chase everyone individually. This frees up their energy for actually planning a great trip instead of managing its logistics. Their relationship to the product is that of the primary owner: they create the trip workspace, invite the group, and rely on it to do the coordination work they'd otherwise have to do manually.  
@@ -33,7 +33,7 @@ This document defines all distinct user roles and personas that will interact wi
 
 ---
 
-## [User Role 2: Non-Technical Attendee]
+## User Role 2: Non-Technical Attendee
 
 **Role Identifier:** \[NTA\]  
 **Description:** A trip participant (often an older family member or simply someone less comfortable with apps) who still needs to take part in planning and splitting costs. Group trips often mix people with very different comfort levels with technology, and tools packed with menus and steps can leave this member confused, dependent on others, or left out of decisions entirely. What they want is a simple way to see what they owe, check what's planned, and add their trip photos without needing to learn a complicated system or constantly ask for help. Their relationship to the product is that of an occasional, guided user: they join through an invite link sent by someone else and rely on the app's simplicity and the organizer to keep them included rather than sidelined.  
@@ -58,7 +58,7 @@ This document defines all distinct user roles and personas that will interact wi
 * Lack of trust with new technology for day-day usage
 ---
 
-## [User Role 3: Trip Member]
+## User Role 3: Trip Member
 
 **Role Identifier:** \[MEM\]  
 **Description:** An invited participant joining the trip who isn't responsible for organizing it, usually a friend, family member, or colleague along for the trip/vacation. Without a shared system, this member has to piece together plans and expenses from group chats, spreadsheets, conversations, and separate apps, and often doesn't know their real balance until someone reconciles it after the trip. What they want is to check trip details, log or view expenses, and add photos with minimal effort, all in real time, without needing anyone to walk them through the tool or for an exhaustive breakdown of the group details after the vacation. Their relationship to the product is that of an active but secondary participant: they join through an invite rather than creating the trip, and contribute throughout planning and the trip itself to keep the shared workspace accurate.  

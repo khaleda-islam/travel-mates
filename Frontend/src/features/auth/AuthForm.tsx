@@ -85,7 +85,7 @@ export function AuthForm({ mode }: { mode: 'login' | 'register' }) {
   if (registeredEmail) return (
     <AuthShell>
       <main className="flex flex-col gap-6">
-        <p className={kicker}>OneTrip / Verify</p>
+        <p className={kicker}>Travel Mates / Verify</p>
         <div role="status" className={`${card} flex flex-col gap-4 p-6`}>
           <span className="flex size-12 items-center justify-center rounded-full bg-primary-soft text-primary">
             <Icon name="mail" className="size-6" />
@@ -101,7 +101,7 @@ export function AuthForm({ mode }: { mode: 'login' | 'register' }) {
   return (
     <AuthShell>
       <main className="flex flex-col gap-7">
-        <Link href="/" className={`${kicker} inline-flex min-h-11 items-center self-start hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary`}>OneTrip / Home</Link>
+        <Link href="/" className={`${kicker} inline-flex min-h-11 items-center self-start hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary`}>Travel Mates / Home</Link>
         <header className="-mt-3">
           <h1 className="font-display text-4xl leading-tight font-bold tracking-tight">{registering ? 'Create your account' : 'Welcome back'}</h1>
           <p className="mt-2 text-lg text-muted-foreground">{registering ? 'Start or join a trip with your group.' : 'Log in to see your trips.'}</p>

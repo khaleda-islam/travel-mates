@@ -1,5 +1,5 @@
 # Engineering Guardrails
-_Version: 1.0 | Owner: Team 6 (COMP313 Capstone Team) | Applies to: OneTrip Iteration 1 and later story implementations_
+_Version: 1.0 | Owner: Team 6 (COMP313 Capstone Team) | Applies to: Travel Mates Iteration 1 and later story implementations_
 
 ## 1. Source control
 

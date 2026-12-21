@@ -1,6 +1,6 @@
 @import "tailwindcss";
 
-/* OneTrip design tokens: "Clear sky" — cool greys, white cards and one blue accent.
+/* Travel Mates design tokens: "Clear sky" — cool greys, white cards and one blue accent.
    Use the Tailwind names (bg-surface, bg-primary, text-muted-foreground, bg-success-soft...)
    rather than raw colors so every screen stays consistent.
    Every text/background pair below meets WCAG 2.1 AA. Light theme only for the MVP. */

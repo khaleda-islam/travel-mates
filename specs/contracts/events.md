@@ -1,4 +1,4 @@
-# Event Contracts: OneTrip Iteration 1
+# Event Contracts: Travel Mates Iteration 1
 _Version: 1.0 | Status: Draft | Scope: Internal application notifications only_
 
 ## Event-surface decision

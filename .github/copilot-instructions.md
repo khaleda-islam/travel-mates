@@ -1,6 +1,6 @@
-# OneTrip AI Development Instructions
+# Travel Mates AI Development Instructions
 
-These instructions apply to the entire OneTrip monorepo. They are derived from:
+These instructions apply to the entire Travel Mates monorepo. They are derived from:
 
 - `specs/specs.md` — the reviewed/draft Iteration 1 behavioral specification
 - `specs/contracts/interfaces.md` — REST, service, repository, and integration contracts
@@ -31,7 +31,7 @@ Modify only the exact files listed in the active task in `specs/implementation-p
 
 ## 2. Product and Iteration 1 boundaries
 
-OneTrip is a private, mobile-first browser workspace organized around a trip:
+Travel Mates is a private, mobile-first browser workspace organized around a trip:
 
 - **Trip Organizer:** creates trips, manages metadata, manages invites, and removes members.
 - **Trip Member:** logs equal-split expenses, views balances, adds calendar events, uploads media, and browses the gallery.

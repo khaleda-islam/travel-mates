@@ -1,9 +1,9 @@
 ---
 name: onetrip-backend-spring
-description: "Use when writing or reviewing OneTrip backend code under Backend/: Spring Boot controllers, services, JPA entities, repositories, DTOs, JWT/security, membership authorization, error envelope, MySQL persistence, integer-cents money, email/media adapters, and JUnit/MockMvc tests."
+description: "Use when writing or reviewing Travel Mates backend code under Backend/: Spring Boot controllers, services, JPA entities, repositories, DTOs, JWT/security, membership authorization, error envelope, MySQL persistence, integer-cents money, email/media adapters, and JUnit/MockMvc tests."
 ---
 
-# OneTrip backend conventions (Java 21, Spring Boot, MySQL)
+# Travel Mates backend conventions (Java 21, Spring Boot, MySQL)
 
 Source of truth: `specs/contracts/interfaces.md`, `specs/contracts/domain.md`, `.github/copilot-instructions.md` section 3, 5, 6, 9.
 

@@ -24,7 +24,7 @@ function describeLoadError(error: unknown) {
   if (isAxiosError(error)) {
     if (error.response?.status === 403) return 'Only members of this trip can see its budget.'
     if (error.response?.status === 404) return "We can't find this trip. It may have been removed."
-    if (!error.response) return "We couldn't reach OneTrip. Check your connection and try again."
+    if (!error.response) return "We couldn't reach Travel Mates. Check your connection and try again."
   }
   return "We couldn't load the budget. Try again in a moment."
 }

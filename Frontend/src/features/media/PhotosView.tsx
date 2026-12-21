@@ -90,7 +90,7 @@ function formatUploadedAt(uploadedAt: string): string {
 function describeError(error: unknown, fallback: string): string {
   if (axios.isAxiosError(error)) {
     if (!error.response) {
-      return "We couldn't reach OneTrip or the photo storage. Check your connection and try again."
+      return "We couldn't reach Travel Mates or the photo storage. Check your connection and try again."
     }
     if (error.response.status === 403) return 'Only members of this trip can see and add photos.'
     if (error.response.status === 400 || error.response.status === 413) {

@@ -52,7 +52,7 @@ export function JoinInvite({ token }: { token: string }) {
   return (
     <AuthShell>
       <main className="flex flex-col gap-6">
-        <p className={kicker}>OneTrip / Invite</p>
+        <p className={kicker}>Travel Mates / Invite</p>
 
         {problem ? (
           <div role="alert" className={`${card} flex flex-col gap-4 p-6`}>

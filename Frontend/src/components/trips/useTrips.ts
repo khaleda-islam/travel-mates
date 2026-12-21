@@ -150,7 +150,7 @@ export function describeTripError(error: unknown): { message: string; fieldError
     if (status === 401) return { message: 'Your session has ended. Log in again to continue.', fieldErrors: {} }
     if (status === 403) return { message: 'Only the trip organizer can change these details.', fieldErrors: {} }
     if (status === 404) return { message: "We couldn't find this trip. It may have been removed.", fieldErrors: {} }
-    if (!error.response) return { message: "We couldn't reach OneTrip. Check your connection and try again.", fieldErrors: {} }
+    if (!error.response) return { message: "We couldn't reach Travel Mates. Check your connection and try again.", fieldErrors: {} }
   }
   return { message: "Something went wrong on our side. Your details are still here, so try again in a moment.", fieldErrors: {} }
 }

@@ -55,7 +55,7 @@ function Brand() {
       <span className="flex size-7 items-center justify-center rounded-lg bg-primary text-primary-foreground">
         <Icon name="send" className="size-4" />
       </span>
-      ONETRIP
+      TRAVEL MATES
     </Link>
   )
 }

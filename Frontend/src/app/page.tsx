@@ -15,7 +15,7 @@ export default function Home() {
   return (
     <AuthShell>
       <main className="flex flex-col gap-7">
-        <p className={kicker}>OneTrip / Home</p>
+        <p className={kicker}>Travel Mates / Home</p>
         <div className="-mt-3 space-y-3">
           <WhereToNext className="text-5xl leading-[1.1]" />
           <p className="text-lg leading-relaxed text-muted-foreground">

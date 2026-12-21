@@ -37,7 +37,7 @@ export const joinProblemMessage: Record<JoinProblem, string> = {
   invalid: 'This invitation link is no longer valid. Ask the trip organizer to send you a new one.',
   removed: 'You can no longer join this trip. Ask the trip organizer for help.',
   session: 'Your session has ended. Log in again to join.',
-  network: "We couldn't reach OneTrip. Check your connection and try again.",
+  network: "We couldn't reach Travel Mates. Check your connection and try again.",
   unknown: 'Something went wrong on our side. Try again in a moment.',
 }
 

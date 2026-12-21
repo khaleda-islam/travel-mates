@@ -561,20 +561,20 @@ Objective: check speed, security, accessibility and compatibility against the no
  **A1. Before you start**
 
 * You need a web browser: the latest Chrome, Edge, Firefox or Safari, on a phone, tablet or computer.  
-* Open the OneTrip site. If someone invited you, open the invite link they sent instead.  
-* OneTrip works on a phone and on a laptop. On a phone the screens show one column; on a laptop they use the full width.  
+* Open the Travel Mates site. If someone invited you, open the invite link they sent instead.  
+* Travel Mates works on a phone and on a laptop. On a phone the screens show one column; on a laptop they use the full width.  
 * All times on the calendar are shown in Eastern time.
 
-![OneTrip home page][image11]
+![Travel Mates home page][image11]
 
-*Figure A1: The OneTrip home page.*
+*Figure A1: The Travel Mates home page.*
 
 ### **A2. Create an account**
 
 1. On the home page, select **Create an account**.  
 2. Enter your **Display name** (the name your group will see), your **Email** and a **Password** of at least 8 characters. Select **Show password** to check what you typed.  
 3. Select **Create account**. The screen changes to **Check your email**.  
-4. Open the email from OneTrip and select the verification link. If you can't find it, look in your spam folder.  
+4. Open the email from Travel Mates and select the verification link. If you can't find it, look in your spam folder.  
 5. The page confirms your email. Select **Go to login**.
 
 You can't log in until your email is verified.
@@ -593,7 +593,7 @@ You can't log in until your email is verified.
 2. You arrive at your trips list, titled **Where to next?**  
 3. To log out, select **Log out** at the top of the trips list. You return to the login page.
 
-A login lasts 24 hours. After that, OneTrip asks you to log in again.
+A login lasts 24 hours. After that, Travel Mates asks you to log in again.
 
 ![Login page][image14]
 
@@ -651,7 +651,7 @@ Members don't see this button. Only the organizer can change trip details.
 ### **A8. Join a trip from an invite link**
 
 1. Open the link you received. The page says **You're invited** and shows the trip.  
-2. If you're not logged in, log in or create an account first. OneTrip remembers the invite and brings you back to it.  
+2. If you're not logged in, log in or create an account first. Travel Mates remembers the invite and brings you back to it.  
 3. Select **Join this trip**. The trip appears in your trips list.
 
 If the page says **This link doesn't work**, the link has expired or was replaced. Ask the organizer for a new one.
@@ -676,7 +676,7 @@ If the page says **This link doesn't work**, the link has expired or was replace
 #### **Read the balances**
 
 * Each member's card says whether they owe, are owed or are settled, and by how much.  
-* The **Suggested Settlements** card lists the fewest payments that would clear every balance. OneTrip doesn't move money; it only shows who should pay whom.
+* The **Suggested Settlements** card lists the fewest payments that would clear every balance. Travel Mates doesn't move money; it only shows who should pay whom.
 
 ![Budget page][image22]
 
@@ -727,7 +727,7 @@ You can only delete expenses you added. To change an expense, delete it and add 
 ### **A12. Privacy**
 
 * A trip is private. Only its members can see its costs, plans and photos.  
-* If you open a trip you don't belong to, OneTrip shows a "no access" page instead of the trip.  
+* If you open a trip you don't belong to, Travel Mates shows a "no access" page instead of the trip.  
 * Only the person who added an expense or photo can delete it, and only the organizer can edit the trip.
 
 ![No access page][image26]
@@ -738,7 +738,7 @@ You can only delete expenses you added. To change an expense, delete it and add 
 
 | What you see | What to do |
 | :---- | :---- |
-| No verification email | Check your spam folder. If it still isn't there, contact your OneTrip administrator. |
+| No verification email | Check your spam folder. If it still isn't there, contact your Travel Mates administrator. |
 | You're sent back to the login page | Your login expired after 24 hours. Log in again. |
 | "This link doesn't work" | The invite link expired or was replaced. Ask the organizer for a new one. |
 | A "no access" page on a trip | You aren't a member of this trip. Ask the organizer for an invite link. |
@@ -787,9 +787,9 @@ No paid accounts or keys are needed for the local set-up.
 
 **Step 1\.** Get the code.
 
-git clone https\://github.com/T6-COMP313/OneTrip.git
+git clone https\://github.com/khaleda-islam/travel-mates.git
 
-cd OneTrip
+cd travel-mates
 
 **Step 2\.** Start the database (MySQL 8.4, database and user onetrip, port 3306; the credentials are in Backend/docker-compose.yml).
 

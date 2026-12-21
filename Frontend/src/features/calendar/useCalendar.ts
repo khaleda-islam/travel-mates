@@ -129,7 +129,7 @@ export function describeEventError(error: unknown): string {
     if (status === 401) return 'Your session has ended. Log in again to continue.'
     if (status === 403) return 'Only members of this trip can add events.'
     if (status === 404) return "We couldn't find this trip."
-    if (!error.response) return "We couldn't reach OneTrip. Check your connection and try again."
+    if (!error.response) return "We couldn't reach Travel Mates. Check your connection and try again."
   }
   return 'Something went wrong on our side. Your event is still here, so try again in a moment.'
 }

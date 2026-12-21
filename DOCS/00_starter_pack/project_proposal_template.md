@@ -2,7 +2,7 @@
 
 ---
 
-**Authors:** Rana, Isabella, Khaleda, Mohammed, Olamilekan, Ifeanyi - Team 6
+**Authors:** Khaleda Islam, Rana, Isabella, Mohammed, Olamilekan, Ifeanyi - Team 6
 
 ---
  

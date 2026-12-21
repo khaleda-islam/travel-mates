@@ -1,4 +1,4 @@
-# Public Interfaces: OneTrip Iteration 1
+# Public Interfaces: Travel Mates Iteration 1
 _Version: 1.0 | Status: Draft | Implements: US-001–US-005, US-007, US-008, US-010, US-013, US-016, US-017_
 
 All endpoints use JSON unless stated otherwise. Protected endpoints require `Authorization: Bearer <JWT>`. The API is versioned under `/api/v1`. Every error uses the standard envelope below.

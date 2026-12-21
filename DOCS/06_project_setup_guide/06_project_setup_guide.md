@@ -1,12 +1,12 @@
-# OneTrip — Project Setup Guide
+# Travel Mates — Project Setup Guide
 
-How to clone OneTrip and run it on a Windows machine. The commands below were verified against the repository files and a real local setup. Commands are for **PowerShell** unless stated otherwise.
+How to clone Travel Mates and run it on a Windows machine. The commands below were verified against the repository files and a real local setup. Commands are for **PowerShell** unless stated otherwise.
 
 ---
 
 ## 1. Project Overview
 
-OneTrip is a private, mobile-first web workspace for group trips: plan, split costs and share photos in one place.
+Travel Mates is a private, mobile-first web workspace for group trips: plan, split costs and share photos in one place.
 
 | Part | Technology | Local URL / port |
 |---|---|---|
@@ -66,17 +66,17 @@ Success: a `Server:` section with details. If you see `failed to connect to the 
    ```
 3. Clone:
    ```powershell
-   git clone https://github.com/T6-COMP313/OneTrip.git
+   git clone https://github.com/khaleda-islam/travel-mates.git
    ```
 
-Success: a new `OneTrip` folder is created.
+Success: a new `travel-mates` folder is created.
 
 ---
 
 ## 4. Open the Project
 
 ```powershell
-cd OneTrip
+cd travel-mates
 code .
 ```
 `code .` opens VS Code (optional). For IntelliJ, open the `Backend/` folder (or its `pom.xml`) and set the Project SDK to Java 21.
@@ -123,7 +123,7 @@ Copy-Item .env.example .env.local
 
 **Frontend** (Terminal B):
 ```powershell
-cd <path-to>\OneTrip\Frontend
+cd <path-to>\travel-mates\Frontend
 npm install
 ```
 Success: `node_modules/` is created without errors. The lockfile `package-lock.json` is present.
@@ -134,7 +134,7 @@ Success: `node_modules/` is created without errors. The lockfile `package-lock.j
 
 ### 7.1 Start MySQL (mandatory)
 ```powershell
-cd <path-to>\OneTrip\Backend
+cd <path-to>\travel-mates\Backend
 docker compose up -d
 docker compose ps
 ```
@@ -163,7 +163,7 @@ Start in this order: MySQL (7.1), Mailpit (7.2), backend, frontend.
 
 ### 8.1 Backend (Terminal A)
 ```powershell
-cd <path-to>\OneTrip\Backend
+cd <path-to>\travel-mates\Backend
 $env:JWT_SECRET = [Convert]::ToBase64String((1..48 | ForEach-Object { Get-Random -Maximum 256 }))
 .\mvnw.cmd spring-boot:run
 ```
@@ -177,7 +177,7 @@ Keep this terminal open.
 
 ### 8.2 Frontend (Terminal B)
 ```powershell
-cd <path-to>\OneTrip\Frontend
+cd <path-to>\travel-mates\Frontend
 npm run dev
 ```
 Success: `Next.js 16.4.0 (Turbopack)`, `Local: http://localhost:3000`, `Ready`. Messages such as "Turbopack ... waiting for the filesystem to settle" on the first compile are harmless. Keep this terminal open.
@@ -203,14 +203,14 @@ Success: `Next.js 16.4.0 (Turbopack)`, `Local: http://localhost:3000`, `Ready`. 
 
 **Backend** (uses in-memory H2 and test-only settings in `Backend/src/test/resources/application.properties`; MySQL and `JWT_SECRET` are not needed):
 ```powershell
-cd <path-to>\OneTrip\Backend
+cd <path-to>\travel-mates\Backend
 .\mvnw.cmd test
 ```
 Success: `BUILD SUCCESS`.
 
 **Frontend** (Jest + React Testing Library):
 ```powershell
-cd <path-to>\OneTrip\Frontend
+cd <path-to>\travel-mates\Frontend
 npm test
 npm run lint
 npm run build
@@ -237,7 +237,7 @@ npm run build
 
 **Delete a stuck local user** (local dev database only; table names are not verified, so list them first):
 ```powershell
-cd <path-to>\OneTrip\Backend
+cd <path-to>\travel-mates\Backend
 docker compose exec mysql mysql -uonetrip -p onetrip -e "SHOW TABLES;"
 ```
 Enter the DB password from `docker-compose.yml` when prompted. **Needs confirmation:** exact table names before running any `DELETE`.

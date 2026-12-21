@@ -1,9 +1,9 @@
 ---
 name: onetrip-story-implementation
-description: "Use when implementing, reviewing or planning any OneTrip Iteration 1 user story (US-001 to US-017 in scope list) or implementation-plan task (T-xxx). Enforces the one-story-at-a-time SDD workflow: identify US/FR/AC/T, read specs, touch only authorized files, stop on ambiguity, test, hand off to the human for git. Trigger on 'implement US-', 'start task T-', 'next story', 'invite', 'join', 'expense', 'calendar', 'media' work."
+description: "Use when implementing, reviewing or planning any Travel Mates Iteration 1 user story (US-001 to US-017 in scope list) or implementation-plan task (T-xxx). Enforces the one-story-at-a-time SDD workflow: identify US/FR/AC/T, read specs, touch only authorized files, stop on ambiguity, test, hand off to the human for git. Trigger on 'implement US-', 'start task T-', 'next story', 'invite', 'join', 'expense', 'calendar', 'media' work."
 ---
 
-# OneTrip: implement one story (SDD workflow)
+# Travel Mates: implement one story (SDD workflow)
 
 Canonical rules: `.github/copilot-instructions.md`. This skill is the step-by-step procedure.
 
