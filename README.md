@@ -4,9 +4,11 @@
 
 Travel Mates brings together a Next.js web interface, a Spring Boot REST API secured with JWT, and a MySQL database. Photos and videos upload directly to S3-compatible cloud storage through short-lived pre-signed links.
 
-| Source code | Deployment guide |
-|---|---|
-| [khaleda-islam/travel-mates](https://github.com/khaleda-islam/travel-mates) | [Railway deployment guide](DOCS/06_project_setup_guide/railway_iteration1_deployment.md) |
+| Live demo | Source code | Deployment guide |
+|---|---|---|
+| [frontend-production-e0cb3c87.up.railway.app](https://frontend-production-e0cb3c87.up.railway.app/) | [khaleda-islam/travel-mates](https://github.com/khaleda-islam/travel-mates) | [Railway deployment guide](DOCS/06_project_setup_guide/railway-deployment.md) |
+
+> **Demo notice:** The app is hosted on Railway's trial plan, so it may be unavailable if the trial credit runs out. Use demo or non-identifying details only. Verification emails are not sent to real inboxes: they are captured in a protected demo inbox (Mailpit), so a new account can only be verified by someone with access to it. Contact the project owner for access.
 
 ---
 
@@ -225,7 +227,7 @@ travel-mates/
 ## Further Documentation
 
 - [Project Setup Guide](DOCS/06_project_setup_guide/06_project_setup_guide.md)
-- [Railway Deployment Guide](DOCS/06_project_setup_guide/railway_iteration1_deployment.md)
+- [Railway Deployment Guide](DOCS/06_project_setup_guide/railway-deployment.md)
 - [Final Technical Report](DOCS/OneTrip%20-%20Final%20Technical%20Report.md)
 - [MVP Specification](specs/specs.md)
 - [Design Notes](Design/README.md)
