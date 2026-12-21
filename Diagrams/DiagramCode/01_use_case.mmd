@@ -1,0 +1,44 @@
+flowchart LR
+  organizer([Trip organizer])
+  member([Trip member])
+  visitor([Unverified visitor])
+  subgraph OneTrip["OneTrip"]
+    UC1([Register and verify email])
+    UC2([Log in])
+    UC3([Create trip workspace])
+    UC4([Generate invitation link])
+    UC5([Join trip])
+    UC6([Edit trip details])
+    UC7([Manage calendar events])
+    UC8([Record shared expenses])
+    UC9([View balances])
+    UC10([Generate settle-up suggestions])
+    UC11([Upload and view photos])
+    UC12([Delete own expenses and photos])
+  end
+  mail[(Email service)]
+  storage[(S3-compatible storage)]
+  visitor --> UC1
+  organizer --> UC2
+  member --> UC2
+  organizer --> UC3
+  organizer --> UC4
+  member --> UC5
+  organizer --> UC6
+  member --> UC6
+  organizer --> UC7
+  member --> UC7
+  organizer --> UC8
+  member --> UC8
+  organizer --> UC9
+  member --> UC9
+  organizer --> UC10
+  member --> UC10
+  organizer --> UC11
+  member --> UC11
+  organizer --> UC12
+  member --> UC12
+  UC1 -. verification email .-> mail
+  UC4 -. invitation email .-> mail
+  UC11 -. direct upload/download .-> storage
+  UC12 -. own content only .-> UC12

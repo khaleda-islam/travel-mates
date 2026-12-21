@@ -1,0 +1,31 @@
+sequenceDiagram
+  autonumber
+  actor Member as Trip member
+  participant C as ExpenseController
+  participant S as WorkspaceSecurityService
+  participant E as ExpenseService
+  participant T as TripRepository
+  participant R as ExpenseRepository
+  participant X as ExpenseSplitRepository
+
+  Member->>C: POST /api/v1/trips/{tripId}/expenses
+  C->>E: create(tripId, memberId, request)
+  E->>T: existsById(tripId)
+  T-->>E: trip exists
+  E->>S: requireActiveMember(memberId, tripId)
+  S-->>E: authorized ACTIVE member
+  E->>R: findByIdempotencyKey(tripId, key)
+  R-->>E: no prior expense
+  E->>E: validate payer and amount
+  E->>R: save(expense)
+  R-->>E: saved expense
+  alt Split mode = EQUAL
+    E->>E: distribute amount across eligible members
+  else Split mode = CUSTOM
+    E->>E: apply specified member shares
+  end
+  E->>E: validate shares sum exactly to amountCents
+  E->>X: saveAll(expenseSplits)
+  X-->>E: saved splits
+  E-->>C: ExpenseResponse
+  C-->>Member: 201 Created

@@ -1,0 +1,26 @@
+flowchart TD
+  START([Start]) --> VERIFIED{Account verified?}
+  VERIFIED -- No --> REGISTER["Register with email and password"]
+  REGISTER --> EMAIL["Open verification link from email"]
+  EMAIL --> LOGIN["Log in and receive JWT"]
+  VERIFIED -- Yes --> LOGIN
+  LOGIN --> CHOICE{Create or join trip?}
+  CHOICE -- Create --> DETAILS["Enter trip name, dates and destination"]
+  DETAILS --> CREATE["Create workspace<br/>Role: ORGANIZER"]
+  CHOICE -- Join --> INVITE["Open invitation token link"]
+  INVITE --> JOIN["Join workspace<br/>Role: MEMBER"]
+  CREATE --> OPEN["Open trip workspace"]
+  JOIN --> OPEN
+  OPEN --> ACTION{Choose workspace activity}
+  ACTION -- Calendar --> EVENT["Add calendar event"]
+  ACTION -- Budget --> EXP["Record expense<br/>Equal or custom split"]
+  ACTION -- Photos --> PHOTO["Request presigned URL<br/>Upload photo to object storage"]
+  ACTION -- Done --> END([End])
+  EVENT --> COST{Add event cost?}
+  COST -- No --> SAVE_EVENT["Save calendar event"]
+  COST -- Yes --> ATOMIC["Save event and expense atomically"]
+  EXP --> BALANCE["Recalculate balances and suggested settlements"]
+  ATOMIC --> BALANCE
+  SAVE_EVENT --> OPEN
+  BALANCE --> OPEN
+  PHOTO --> OPEN

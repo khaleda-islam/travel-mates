@@ -1,0 +1,18 @@
+
+digraph G {
+  rankdir=LR; graph [bgcolor="#ffffff" pad="0.28" nodesep="0.38" ranksep="0.58" splines=ortho fontname="Inter" fontsize=18 fontcolor="#172033"]; node [shape=box style="rounded,filled" fillcolor="#F4F7FB" color="#7B8BA5" penwidth=1.3 fontname="Inter" fontsize=10 fontcolor="#172033" margin="0.16,0.10"]; edge [color="#64748B" penwidth=1.25 arrowsize=0.72 fontname="Inter" fontsize=8 fontcolor="#475569"];
+  member[label="Trip member",fillcolor="#DBEAFE"]; ctrl[label="SettlementController",fillcolor="#DBEAFE"];
+  ctx[label="SecurityContext",fillcolor="#EDE9FE"]; svc[label="SettlementService",fillcolor="#DBEAFE"];
+  bal[label="BalanceService",fillcolor="#DCFCE7"]; sec[label="WorkspaceSecurityService",fillcolor="#EDE9FE"];
+  member -> ctrl[label="1. GET /trips/{id}/settlements"];
+  ctrl -> ctx[label="2. current user id"];
+  ctx -> ctrl[label="3. user id"];
+  ctrl -> svc[label="4. calculate settlements"];
+  svc -> bal[label="5. calculate balances"];
+  bal -> sec[label="6. require active member"];
+  sec -> bal[label="7. authorized"];
+  bal -> svc[label="8. balances sum to zero"];
+  svc -> svc[label="9. match largest creditor/debtor\ntransfer = min(credit, |debt|)"];
+  svc -> ctrl[label="10. SettlementPlanResponse"];
+  ctrl -> member[label="11. 200 OK: transfers + count"];
+}

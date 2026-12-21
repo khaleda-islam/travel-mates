@@ -1,0 +1,24 @@
+sequenceDiagram
+  autonumber
+  actor Member as Trip member
+  participant C as SettlementController
+  participant SEC as SecurityContext
+  participant S as SettlementService
+  participant B as BalanceService
+  participant W as WorkspaceSecurityService
+
+  Member->>C: GET /api/v1/trips/{tripId}/settlements
+  C->>SEC: requireCurrentUserId()
+  SEC-->>C: currentUserId
+  C->>S: calculateSettlements(tripId, currentUserId)
+  S->>B: calculateBalances(tripId, currentUserId)
+  B->>W: requireActiveMember(currentUserId, tripId)
+  W-->>B: authorized ACTIVE member
+  B-->>S: BalanceSummary (sum of balances = 0)
+  loop While positive creditors and negative debtors remain
+    S->>S: match largest creditor with largest debtor
+    S->>S: transfer = min(creditor, abs(debtor))
+    S->>S: update remaining balances
+  end
+  S-->>C: SettlementPlanResponse
+  C-->>Member: 200 OK — transfers and transfer count

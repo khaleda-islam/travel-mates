@@ -1,0 +1,95 @@
+classDiagram
+direction TB
+class User {
+  +UUID id
+  +String email
+  +String displayName
+  +String passwordHash
+  +UserStatus status
+  +Instant createdAt
+}
+class TripEntity {
+  +UUID id
+  +String name
+  +String destination
+  +String countryCode
+  +Long cityId
+  +LocalDate startDate
+  +LocalDate endDate
+  +UUID createdBy
+}
+class MembershipEntity {
+  +UUID id
+  +UUID tripId
+  +UUID userId
+  +MembershipRole role
+  +MembershipStatus status
+  +Instant joinedAt
+}
+class InviteToken {
+  +UUID id
+  +UUID tripId
+  +String tokenHash
+  +UUID createdBy
+  +Instant expiresAt
+  +Instant revokedAt
+}
+class CalendarEvent {
+  +UUID id
+  +UUID tripId
+  +String title
+  +Instant startAt
+  +Instant endAt
+  +String location
+  +String notes
+  +UUID createdBy
+}
+class Expense {
+  +UUID id
+  +UUID tripId
+  +String description
+  +Long amountCents
+  +LocalDate expenseDate
+  +UUID payerMemberId
+  +UUID createdBy
+  +String idempotencyKey
+}
+class ExpenseSplit {
+  +UUID id
+  +UUID expenseId
+  +UUID memberId
+  +Long shareCents
+}
+class Country {
+  +String code
+  +String name
+}
+class City {
+  +Long id
+  +String countryCode
+  +String name
+}
+class EmailVerificationToken {
+  +UUID id
+  +UUID userId
+  +String tokenHash
+  +Instant expiresAt
+  +Instant usedAt
+}
+class WorkspaceSecurityService {
+  +requireActiveMember(userId, tripId)
+  +requireOrganizer(userId, tripId)
+}
+User "1" --> "0..*" MembershipEntity : memberships
+TripEntity "1" --> "1..*" MembershipEntity : members
+TripEntity "1" --> "0..*" InviteToken : invites
+TripEntity "1" --> "0..*" CalendarEvent : schedules
+TripEntity "1" --> "0..*" Expense : records
+Expense "1" --> "1..*" ExpenseSplit : split into
+MembershipEntity "1" --> "0..*" Expense : may pay
+MembershipEntity "1" --> "0..*" ExpenseSplit : owes share
+Country "1" --> "0..*" City : contains
+Country "1" --> "0..*" TripEntity : destination
+City "1" --> "0..*" TripEntity : destination
+User "1" --> "0..*" EmailVerificationToken : verifies
+WorkspaceSecurityService ..> MembershipEntity : checks access

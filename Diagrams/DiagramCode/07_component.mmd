@@ -1,0 +1,47 @@
+flowchart TB
+  subgraph FE["Frontend — Next.js 16 on Vercel"]
+    AUTHUI["Authentication & session UI"]
+    TRIPUI["Trip workspace & navigation"]
+    BUDGETUI["Budget, splits & settle-up UI"]
+    CALUI["Calendar & daily agenda UI"]
+    MEDIAUI["Media upload, gallery & lightbox UI"]
+    API["Axios API client<br/>JWT interceptor"]
+    AUTHUI --> API
+    TRIPUI --> API
+    BUDGETUI --> API
+    CALUI --> API
+    MEDIAUI --> API
+  end
+  subgraph BE["Backend — Spring Boot 3.3.4 / Java 21"]
+    SEC["Security configuration<br/>JWT filter"]
+    AUTH["Authentication & verification"]
+    TRIP["Trip, invite & location"]
+    EXP["Expense, balance & settlement"]
+    CAL["Calendar & atomic event-cost"]
+    MEDIA["Media presigned URL"]
+    WS["WorkspaceSecurityService"]
+    SEC --> AUTH
+    SEC --> TRIP
+    SEC --> EXP
+    SEC --> CAL
+    SEC --> MEDIA
+    AUTH --> WS
+    TRIP --> WS
+    EXP --> WS
+    CAL --> WS
+    MEDIA --> WS
+  end
+  subgraph DATA["Data & external services"]
+    DB[("MySQL 8.4")]
+    S3[("S3-compatible object storage")]
+    SMTP["SMTP / Mailpit (development)"]
+  end
+  API -->|"HTTPS / JSON / Bearer JWT"| SEC
+  MEDIA -->|"AWS SDK: presign/list/delete"| S3
+  MEDIAUI -. "Direct binary upload via presigned URL" .-> S3
+  AUTH --> SMTP
+  TRIP --> DB
+  AUTH --> DB
+  EXP --> DB
+  CAL --> DB
+  MEDIA --> DB

@@ -1,0 +1,20 @@
+
+digraph G {
+  rankdir=TB; graph [bgcolor="#ffffff" pad="0.28" nodesep="0.38" ranksep="0.58" splines=ortho fontname="Inter" fontsize=18 fontcolor="#172033"]; node [shape=box style="rounded,filled" fillcolor="#F4F7FB" color="#7B8BA5" penwidth=1.3 fontname="Inter" fontsize=10 fontcolor="#172033" margin="0.16,0.10"]; edge [color="#64748B" penwidth=1.25 arrowsize=0.72 fontname="Inter" fontsize=8 fontcolor="#475569"];
+  client[label="Client device\nDesktop / mobile browser",fillcolor="#DBEAFE"];
+  subgraph cluster_vercel {label="VERCEL EDGE NETWORK";color="#C4B5FD";style="rounded";web[label="Next.js 16 production runtime\nStatic assets + SSR pages",fillcolor="#EDE9FE"];}
+  subgraph cluster_north {label="NORTHFLANK CLOUD INFRASTRUCTURE";color="#6EE7B7";style="rounded";
+    app[label="Docker container\nSpring Boot 3.3.4\nJava 21 — port 8080",fillcolor="#DCFCE7"];
+    db[label="Managed MySQL 8.4\nPersistent volume — port 3306",shape=cylinder,fillcolor="#DCFCE7"];
+    app -> db[label="JDBC / TCP 3306"];
+  }
+  subgraph cluster_ext {label="EXTERNAL CLOUD SERVICES";color="#FDBA74";style="rounded";
+    mail[label="SMTP mail server\nMailpit (dev) / SMTP (prod)",fillcolor="#FEF3C7"];
+    obj[label="S3-compatible object storage\nTrip photos + presigned URLs",shape=cylinder,fillcolor="#FEF3C7"];
+  }
+  client -> web[label="HTTPS / TLS 1.2+"];
+  client -> app[label="HTTPS REST API /api/v1"];
+  app -> mail[label="SMTP 1025 / 587"];
+  app -> obj[label="AWS SDK v2: presign / list / delete"];
+  client -> obj[label="HTTPS direct binary upload",style=dashed];
+}

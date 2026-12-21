@@ -1,0 +1,22 @@
+
+digraph G {
+  rankdir=LR; graph [bgcolor="#ffffff" pad="0.28" nodesep="0.38" ranksep="0.58" splines=ortho fontname="Inter" fontsize=18 fontcolor="#172033"]; node [shape=box style="rounded,filled" fillcolor="#F4F7FB" color="#7B8BA5" penwidth=1.3 fontname="Inter" fontsize=10 fontcolor="#172033" margin="0.16,0.10"]; edge [color="#64748B" penwidth=1.25 arrowsize=0.72 fontname="Inter" fontsize=8 fontcolor="#475569"];
+  member[label="Trip member",fillcolor="#DBEAFE"]; ctrl[label="ExpenseController",fillcolor="#DBEAFE"];
+  sec[label="WorkspaceSecurity\nService",fillcolor="#EDE9FE"]; svc[label="ExpenseService",fillcolor="#DBEAFE"];
+  trip[label="TripRepository",fillcolor="#DCFCE7"]; repo[label="ExpenseRepository",fillcolor="#DCFCE7"]; split[label="ExpenseSplitRepository",fillcolor="#DCFCE7"];
+  member -> ctrl[label="1. POST /trips/{id}/expenses"];
+  ctrl -> svc[label="2. create(request)"];
+  svc -> trip[label="3. verify trip"];
+  trip -> svc[label="4. trip exists"];
+  svc -> sec[label="5. require active member"];
+  sec -> svc[label="6. authorized"];
+  svc -> repo[label="7. check idempotency key"];
+  repo -> svc[label="8. no duplicate"];
+  svc -> svc[label="9. validate payer + amount"];
+  svc -> repo[label="10. persist expense"];
+  repo -> svc[label="11. saved expense"];
+  svc -> split[label="12. persist calculated splits"];
+  split -> svc[label="13. splits saved"];
+  svc -> ctrl[label="14. ExpenseResponse"];
+  ctrl -> member[label="15. 201 Created"];
+}

@@ -1,0 +1,20 @@
+
+digraph G {
+  rankdir=TB; graph [bgcolor="#ffffff" pad="0.28" nodesep="0.38" ranksep="0.58" splines=ortho fontname="Inter" fontsize=18 fontcolor="#172033"]; node [shape=plain fontname="Inter" fontsize=9]; edge [color="#64748B" penwidth=1.25 arrowsize=0.72 fontname="Inter" fontsize=8 fontcolor="#475569"];
+  User [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" COLOR="#64748B"><TR><TD BGCOLOR="#DBEAFE"><B>User</B></TD></TR><TR><TD ALIGN="LEFT">id: UUID<BR/>email: String<BR/>displayName: String<BR/>passwordHash: String<BR/>status: UserStatus</TD></TR></TABLE>>];
+  Trip [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" COLOR="#64748B"><TR><TD BGCOLOR="#DBEAFE"><B>TripEntity</B></TD></TR><TR><TD ALIGN="LEFT">id: UUID<BR/>name: String<BR/>destination: String<BR/>countryCode: String<BR/>cityId: Long<BR/>startDate / endDate: LocalDate<BR/>createdBy: UUID</TD></TR></TABLE>>];
+  Membership [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" COLOR="#64748B"><TR><TD BGCOLOR="#DCFCE7"><B>MembershipEntity</B></TD></TR><TR><TD ALIGN="LEFT">id: UUID<BR/>tripId: UUID<BR/>userId: UUID<BR/>role: MembershipRole<BR/>status: MembershipStatus</TD></TR></TABLE>>];
+  Invite [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" COLOR="#64748B"><TR><TD BGCOLOR="#FCE7F3"><B>InviteToken</B></TD></TR><TR><TD ALIGN="LEFT">id, tripId: UUID<BR/>tokenHash: String<BR/>createdBy: UUID<BR/>expiresAt / revokedAt</TD></TR></TABLE>>];
+  Event [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" COLOR="#64748B"><TR><TD BGCOLOR="#FEF3C7"><B>CalendarEvent</B></TD></TR><TR><TD ALIGN="LEFT">id, tripId: UUID<BR/>title: String<BR/>startAt / endAt: Instant<BR/>location, notes: String<BR/>createdBy: UUID</TD></TR></TABLE>>];
+  Expense [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" COLOR="#64748B"><TR><TD BGCOLOR="#FFEDD5"><B>Expense</B></TD></TR><TR><TD ALIGN="LEFT">id, tripId: UUID<BR/>description: String<BR/>amountCents: Long<BR/>expenseDate: LocalDate<BR/>payerMemberId: UUID<BR/>createdBy: UUID</TD></TR></TABLE>>];
+  Split [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" COLOR="#64748B"><TR><TD BGCOLOR="#DCFCE7"><B>ExpenseSplit</B></TD></TR><TR><TD ALIGN="LEFT">id, expenseId: UUID<BR/>memberId: UUID<BR/>shareCents: Long</TD></TR></TABLE>>];
+  Geo [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" COLOR="#64748B"><TR><TD BGCOLOR="#EDE9FE"><B>Country / City</B></TD></TR><TR><TD ALIGN="LEFT">Country: code, name<BR/>City: id, countryCode, name</TD></TR></TABLE>>];
+  Token [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" COLOR="#64748B"><TR><TD BGCOLOR="#FCE7F3"><B>EmailVerificationToken</B></TD></TR><TR><TD ALIGN="LEFT">id, userId: UUID<BR/>tokenHash: String<BR/>expiresAt / usedAt</TD></TR></TABLE>>];
+  Sec [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" COLOR="#64748B"><TR><TD BGCOLOR="#EDE9FE"><B>WorkspaceSecurityService</B></TD></TR><TR><TD ALIGN="LEFT">requireActiveMember()<BR/>requireOrganizer()</TD></TR></TABLE>>];
+  User -> Membership [label="1 to many"]; Trip -> Membership [label="1 to many"];
+  Trip -> Invite [label="1 to many"]; Trip -> Event [label="1 to many"];
+  Trip -> Expense [label="1 to many"]; Expense -> Split [label="1 to many"];
+  Membership -> Expense [label="payer"]; Membership -> Split [label="member share"];
+  Geo -> Trip [label="destination"]; User -> Token [label="1 to many"];
+  Sec -> Membership [style=dashed,label="authorization"];
+}

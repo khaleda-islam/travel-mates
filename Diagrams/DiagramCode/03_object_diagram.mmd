@@ -1,0 +1,27 @@
+flowchart TB
+  subgraph Snapshot["Runtime object snapshot — sample Banff trip"]
+    country["country1 : Country<br/>code = CA<br/>name = Canada"]
+    city["city1 : City<br/>id = 102<br/>countryCode = CA<br/>name = Banff"]
+    trip["trip1 : TripEntity<br/>id = 2222-…-0001<br/>name = Banff and Cabins<br/>destination = Banff, Canada<br/>start = 2026-12-12<br/>end = 2026-12-16"]
+    user1["u1 : User<br/>email = ifeanyi@onetrip.test<br/>displayName = Ifeanyi<br/>status = VERIFIED"]
+    user2["u2 : User<br/>email = user2@onetrip.test<br/>displayName = User2<br/>status = VERIFIED"]
+    m1["m1 : MembershipEntity<br/>role = ORGANIZER<br/>status = ACTIVE"]
+    m2["m2 : MembershipEntity<br/>role = MEMBER<br/>status = ACTIVE"]
+    event["event1 : CalendarEvent<br/>title = Lake Louise Hike<br/>start = 2026-12-13 14:00Z<br/>end = 2026-12-13 18:00Z"]
+    exp["exp1 : Expense<br/>description = Gondola Tickets<br/>amountCents = 12000<br/>payer = m1"]
+    split1["split1 : ExpenseSplit<br/>member = m1<br/>shareCents = 7000"]
+    split2["split2 : ExpenseSplit<br/>member = m2<br/>shareCents = 5000"]
+    country --> city --> trip
+    country --> trip
+    user1 --> m1
+    user2 --> m2
+    trip --> m1
+    trip --> m2
+    trip --> event
+    trip --> exp
+    m1 --> exp
+    exp --> split1
+    exp --> split2
+    m1 --> split1
+    m2 --> split2
+  end

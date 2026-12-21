@@ -1,0 +1,91 @@
+erDiagram
+  USERS {
+    uuid id PK
+    varchar email UK
+    varchar display_name
+    varchar password_hash
+    varchar status
+    timestamp created_at
+  }
+  EMAIL_VERIFICATION_TOKENS {
+    uuid id PK
+    uuid user_id FK
+    varchar token_hash UK
+    timestamp expires_at
+    timestamp used_at
+  }
+  COUNTRIES {
+    varchar code PK
+    varchar name UK
+  }
+  CITIES {
+    bigint id PK
+    varchar country_code FK
+    varchar name
+  }
+  TRIPS {
+    uuid id PK
+    varchar name
+    varchar destination
+    varchar country_code FK
+    bigint city_id FK
+    date start_date
+    date end_date
+    uuid created_by FK
+    timestamp created_at
+  }
+  MEMBERSHIPS {
+    uuid id PK
+    uuid trip_id FK
+    uuid user_id FK
+    varchar role
+    varchar status
+    timestamp joined_at
+  }
+  INVITE_TOKENS {
+    uuid id PK
+    uuid trip_id FK
+    varchar token_hash UK
+    uuid created_by FK
+    timestamp expires_at
+    timestamp revoked_at
+  }
+  CALENDAR_EVENTS {
+    uuid id PK
+    uuid trip_id FK
+    varchar title
+    timestamp start_at
+    timestamp end_at
+    varchar location
+    text notes
+    uuid created_by FK
+  }
+  EXPENSES {
+    uuid id PK
+    uuid trip_id FK
+    varchar description
+    bigint amount_cents
+    date expense_date
+    uuid payer_member_id FK
+    uuid created_by FK
+    varchar idempotency_key
+    timestamp created_at
+  }
+  EXPENSE_SPLITS {
+    uuid id PK
+    uuid expense_id FK
+    uuid member_id FK
+    bigint share_cents
+  }
+  USERS ||--o{ EMAIL_VERIFICATION_TOKENS : verifies
+  USERS ||--o{ MEMBERSHIPS : joins
+  COUNTRIES ||--o{ CITIES : contains
+  COUNTRIES ||--o{ TRIPS : destination
+  CITIES ||--o{ TRIPS : destination
+  TRIPS ||--o{ MEMBERSHIPS : includes
+  TRIPS ||--o{ INVITE_TOKENS : issues
+  TRIPS ||--o{ CALENDAR_EVENTS : schedules
+  TRIPS ||--o{ EXPENSES : records
+  MEMBERSHIPS ||--o{ EXPENSES : pays
+  EXPENSES ||--|{ EXPENSE_SPLITS : allocates
+  MEMBERSHIPS ||--o{ EXPENSE_SPLITS : receives

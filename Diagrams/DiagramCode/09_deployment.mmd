@@ -1,0 +1,19 @@
+flowchart TB
+  CLIENT["Client device<br/>Desktop / mobile browser"]
+  subgraph VERCEL["Vercel edge network"]
+    WEB["Next.js 16 production runtime<br/>static assets + SSR pages"]
+  end
+  subgraph NORTH["Northflank cloud infrastructure"]
+    APP["Docker container<br/>Spring Boot 3.3.4<br/>Java 21 runtime — port 8080"]
+    DB[("Managed MySQL 8.4<br/>persistent storage — port 3306")]
+    APP -->|"JDBC / TCP 3306"| DB
+  end
+  subgraph CLOUD["External cloud services"]
+    MAIL["SMTP mail server<br/>Mailpit in development / SMTP in production"]
+    OBJ[("S3-compatible object storage<br/>trip photos and presigned URLs")]
+  end
+  CLIENT -->|"HTTPS / TLS 1.2+"| WEB
+  CLIENT -->|"HTTPS REST API /api/v1"| APP
+  APP -->|"SMTP 1025 / 587"| MAIL
+  APP -->|"AWS SDK v2: presign / list / delete"| OBJ
+  CLIENT -. "HTTPS direct binary upload" .-> OBJ

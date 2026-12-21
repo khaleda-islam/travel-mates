@@ -1,0 +1,22 @@
+
+digraph G {
+  rankdir=TB; graph [bgcolor="#ffffff" pad="0.28" nodesep="0.38" ranksep="0.58" splines=ortho fontname="Inter" fontsize=18 fontcolor="#172033"]; node [shape=box style="rounded,filled" fillcolor="#F4F7FB" color="#7B8BA5" penwidth=1.3 fontname="Inter" fontsize=10 fontcolor="#172033" margin="0.16,0.10"]; edge [color="#64748B" penwidth=1.25 arrowsize=0.72 fontname="Inter" fontsize=8 fontcolor="#475569"];
+  start[shape=oval,label="Start",fillcolor="#DCFCE7"]; verified[shape=diamond,label="Account verified?"];
+  register[label="Register with email and password"]; email[label="Open verification link from email"];
+  login[label="Log in and receive JWT"]; choice[shape=diamond,label="Create or join trip?"];
+  details[label="Enter trip name, dates and destination"]; create[label="Create workspace\nRole: ORGANIZER"];
+  invite[label="Open invitation token link"]; join[label="Join workspace\nRole: MEMBER"];
+  open[label="Open trip workspace",fillcolor="#DBEAFE"]; action[shape=diamond,label="Choose workspace activity"];
+  event[label="Add calendar event"]; exp[label="Record expense\nEqual or custom split"];
+  photo[label="Request presigned URL\nUpload photo to object storage"];
+  cost[shape=diamond,label="Add event cost?"]; save[label="Save calendar event"];
+  atomic[label="Save event + expense atomically"]; balance[label="Recalculate balances + suggested settlements"];
+  end[shape=oval,label="End",fillcolor="#DCFCE7"];
+  start -> verified; verified -> login[label="Yes"]; verified -> register[label="No"];
+  register -> email -> login; login -> choice; choice -> details[label="Create"];
+  details -> create -> open; choice -> invite[label="Join"]; invite -> join -> open;
+  open -> action; action -> event[label="Calendar"]; action -> exp[label="Budget"];
+  action -> photo[label="Photos"]; action -> end[label="Done"];
+  event -> cost; cost -> save[label="No"]; cost -> atomic[label="Yes"];
+  exp -> balance; atomic -> balance; save -> open; balance -> open; photo -> open;
+}

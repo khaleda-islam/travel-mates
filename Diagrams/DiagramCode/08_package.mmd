@@ -1,0 +1,32 @@
+flowchart LR
+  subgraph FRONT["Frontend packages — Next.js"]
+    APP["app<br/>routes, layouts, pages"]
+    FEATURES["features<br/>auth, trips, calendar, budget"]
+    COMPONENTS["components<br/>UI, forms, modals"]
+    LIB["lib<br/>API client, auth token, utilities"]
+    APP --> FEATURES
+    FEATURES --> COMPONENTS
+    FEATURES --> LIB
+    COMPONENTS --> LIB
+  end
+  subgraph BACK["Backend packages — com.onetrip"]
+    CTRL["controller<br/>REST endpoints"]
+    DTO["dto<br/>request / response records"]
+    CONFIG["config<br/>security, JWT, media"]
+    SERVICE["service<br/>business rules"]
+    SECURITY["security<br/>workspace authorization"]
+    REPO["repository<br/>Spring Data JPA"]
+    MODEL["model<br/>entities and enums"]
+    UTIL["util<br/>token utilities"]
+    EXC["exception<br/>domain and REST errors"]
+    CTRL --> DTO
+    CTRL --> SERVICE
+    CTRL --> CONFIG
+    SERVICE --> SECURITY
+    SERVICE --> REPO
+    SERVICE --> UTIL
+    SERVICE --> EXC
+    REPO --> MODEL
+    CONFIG --> SECURITY
+  end
+  LIB -->|"REST / JSON"| CTRL
