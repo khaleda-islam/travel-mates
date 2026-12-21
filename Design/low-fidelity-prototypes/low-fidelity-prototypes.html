@@ -1,0 +1,906 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>OneTrip low-fidelity prototypes</title>
+<style>
+  /* Low-fidelity prototypes for DOCS/02_user_stories. Grayscale on purpose: layout and flow only.
+     Numbered markers on the screens match the acceptance criteria listed beside them.
+     Open with #us-001 (etc.) to show a single sheet. */
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, "Helvetica Neue", Arial, sans-serif; color: #222; background: #e9e9e9; padding: 24px; display: flex; flex-direction: column; gap: 24px; align-items: center; }
+  body.single { padding: 0; background: #fff; }
+  body.single .sheet:not(.on) { display: none; }
+  @page { size: 1200px 680px; margin: 0; }
+  @media print { body { padding: 0; gap: 0; background: #fff; } }
+  .sheet { width: 1200px; height: 680px; background: #fff; padding: 28px 32px; display: flex; flex-direction: column; gap: 18px; break-after: page; }
+  .head { display: flex; align-items: baseline; gap: 14px; border-bottom: 2px solid #222; padding-bottom: 10px; }
+  .head .id { font: 700 22px monospace; }
+  .head h1 { font-size: 22px; }
+  .head .role { margin-left: auto; font-size: 13px; color: #666; }
+  .body { display: flex; gap: 28px; flex: 1; min-height: 0; }
+  .screens { display: flex; gap: 22px; flex: 1; align-items: flex-start; }
+  .shot { display: flex; flex-direction: column; gap: 8px; align-items: center; }
+  .shot > span { font-size: 12px; color: #555; font-weight: 600; }
+  .notes { width: 330px; display: flex; flex-direction: column; gap: 10px; font-size: 13px; line-height: 1.4; }
+  .notes h3 { font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: #666; }
+  .notes ol { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+  .notes li { display: flex; gap: 8px; }
+  .notes .story { color: #444; font-style: italic; border-left: 3px solid #bbb; padding-left: 10px; }
+  .notes .tag { font-size: 12px; color: #666; }
+
+  .ph { width: 250px; height: 530px; border: 2px solid #222; border-radius: 26px; padding: 14px 14px 12px; display: flex; flex-direction: column; gap: 9px; font-size: 11.5px; position: relative; overflow: hidden; background: #fff; }
+  .ph .sb { display: flex; justify-content: space-between; font-size: 10px; color: #777; margin-bottom: 2px; }
+  .ph .nav { display: flex; justify-content: space-between; align-items: center; font-size: 11px; color: #555; }
+  .ph h2 { font-size: 17px; line-height: 1.15; }
+  .ph p { color: #555; }
+  .lbl { font-size: 10.5px; font-weight: 600; margin-bottom: 3px; display: block; }
+  .opt { font-weight: 400; color: #888; }
+  .in { border: 1.5px solid #888; border-radius: 8px; height: 30px; padding: 0 8px; display: flex; align-items: center; color: #444; }
+  .in.err { border-color: #222; border-width: 2px; }
+  .errt { font-size: 10px; margin-top: 3px; font-weight: 600; }
+  .btn { height: 34px; border-radius: 17px; background: #333; color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 600; }
+  .btn.sec { background: #fff; color: #222; border: 1.5px solid #222; }
+  .btn.dis { background: #ccc; color: #666; }
+  .btn.big { height: 44px; border-radius: 22px; font-size: 13px; }
+  .link { text-decoration: underline; color: #333; }
+  .card { border: 1.5px solid #999; border-radius: 12px; padding: 9px 10px; display: flex; flex-direction: column; gap: 4px; }
+  .card.fill { background: #eee; border-color: #eee; }
+  .card b { font-size: 12.5px; }
+  .row { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+  .img { background: #ddd; position: relative; border-radius: 6px; }
+  .img::before, .img::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top right, transparent calc(50% - .75px), #aaa calc(50% - .75px), #aaa calc(50% + .75px), transparent calc(50% + .75px)); }
+  .img::after { background: linear-gradient(to top left, transparent calc(50% - .75px), #aaa calc(50% - .75px), #aaa calc(50% + .75px), transparent calc(50% + .75px)); }
+  .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; }
+  .grid3 .img { aspect-ratio: 1; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+  .alert { border: 2px dashed #555; border-radius: 10px; padding: 8px; background: #f5f5f5; }
+  .tabs { margin-top: auto; display: flex; justify-content: space-around; border-top: 1.5px solid #bbb; padding-top: 6px; font-size: 10px; color: #777; }
+  .tabs .on { color: #222; font-weight: 700; }
+  .chip { display: inline-block; border: 1.5px solid #999; border-radius: 12px; padding: 3px 8px; font-size: 10px; }
+  .toggle { display: flex; border: 1.5px solid #222; border-radius: 15px; overflow: hidden; }
+  .toggle span { flex: 1; text-align: center; padding: 5px 0; font-weight: 600; }
+  .toggle .on { background: #333; color: #fff; }
+  .sw { width: 30px; height: 17px; border-radius: 9px; background: #333; position: relative; }
+  .sw::after { content: ""; position: absolute; right: 2px; top: 2px; width: 13px; height: 13px; border-radius: 50%; background: #fff; }
+  .sw.off { background: #bbb; } .sw.off::after { left: 2px; right: auto; }
+  .chk { width: 13px; height: 13px; border: 1.5px solid #222; border-radius: 3px; display: inline-grid; place-items: center; font-size: 9px; }
+  .av { width: 22px; height: 22px; border-radius: 50%; border: 1.5px solid #777; display: inline-grid; place-items: center; font-size: 8.5px; font-weight: 700; flex-shrink: 0; }
+  .bar { height: 6px; background: #ddd; border-radius: 3px; overflow: hidden; } .bar i { display: block; height: 100%; background: #444; }
+  .sheetm { position: absolute; left: 0; right: 0; bottom: 0; border-top: 2px solid #222; border-radius: 18px 18px 0 0; background: #fff; padding: 12px 14px; display: flex; flex-direction: column; gap: 8px; }
+  .dim { position: absolute; inset: 0; background: rgba(0,0,0,.18); }
+  .muted { color: #888; }
+  .big { font-size: 22px; font-weight: 800; }
+  .sm { font-size: 10px; }
+  .dark { background: #333; color: #fff; }
+  .m { display: inline-grid; place-items: center; min-width: 17px; height: 17px; border-radius: 50%; background: #e0457b; color: #fff; font: 700 10px Arial, sans-serif; padding: 0 4px; vertical-align: middle; flex-shrink: 0; }
+  .ph .m { position: absolute; right: 6px; }
+  .ph .rel { position: relative; }
+  .ph .rel > .m { top: -2px; right: -6px; }
+  .notes .m { margin-top: 1px; }
+</style>
+</head>
+<body>
+
+<!-- ============ Feature area 1: Authentication and trip access ============ -->
+
+<section class="sheet" id="us-001">
+  <div class="head"><span class="id">US-001</span><h1>Create an account</h1><span class="role">Trip Organizer · Trip Member · Non-Technical Attendee</span></div>
+  <div class="body">
+    <div class="screens">
+      <div class="shot"><div class="ph">
+        <div class="sb"><span>9:41</span><span>●●● ▮</span></div>
+        <div class="nav"><span>‹ Back</span><span></span></div>
+        <h2>Create your account</h2>
+        <p>Start or join a trip in a minute.</p>
+        <div class="rel"><span class="lbl">Email</span><div class="in err">maria@gmail</div><div class="errt">That doesn't look like an email. Try name@example.com</div><b class="m">3</b></div>
+        <div><span class="lbl">Password</span><div class="in">••••••••</div><div class="sm muted" style="margin-top:3px">At least 8 characters</div></div>
+        <div class="rel"><div class="btn big">Create account</div><b class="m">1</b></div>
+        <p style="text-align:center">Already have an account? <span class="link">Log in</span></p>
+      </div><span>Sign up form</span></div>
+
+      <div class="shot"><div class="ph">
+        <div class="sb"><span>9:41</span><span>●●● ▮</span></div>
+        <div class="nav"><span>‹ Back</span><span></span></div>
+        <h2>Create your account</h2>
+        <div class="alert rel"><b>This email already has an account.</b><br><span class="link">Log in instead</span><b class="m">4</b></div>
+        <div><span class="lbl">Email</span><div class="in">maria@gmail.com</div></div>
+        <div><span class="lbl">Password</span><div class="in">••••••••</div></div>
+        <div class="btn big">Create account</div>
+      </div><span>Email already registered</span></div>
+
+      <div class="shot"><div class="ph">
+        <div class="sb"><span>9:41</span><span>●●● ▮</span></div>
+        <div class="img" style="height:110px;margin-top:30px"></div>
+        <h2 style="text-align:center" class="rel">Check your email<b class="m" style="right:-6px">2</b></h2>
+        <p style="text-align:center">We sent a link to <b>maria@gmail.com</b>. Tap it to confirm your account.</p>
+        <div class="btn sec">Open email app</div>
+        <p style="text-align:center"><span class="link">Resend link</span></p>
+      </div><span>Verify email (one step)</span></div>
+    </div>
+    <div class="notes">
+      <p class="story">As a new user, I want to create an account using my email and my own password, so that I can start or join a trip without a sign-up method I don't trust.</p>
+      <h3>Acceptance criteria</h3>
+      <ol>
+        <li><b class="m">1</b>Sign up with an email address.</li>
+        <li><b class="m">2</b>A verification link is sent; confirming takes one extra step.</li>
+        <li><b class="m">3</b>Email format is checked before submit, with a plain-language error.</li>
+        <li><b class="m">4</b>An already-registered email is sent to log in instead of creating a duplicate.</li>
+      </ol>
+      <p class="tag">Related: US-002</p>
+    </div>
+  </div>
+</section>
+
+<section class="sheet" id="us-002">
+  <div class="head"><span class="id">US-002</span><h1>Log in to an existing account</h1><span class="role">Trip Organizer · Trip Member · Non-Technical Attendee</span></div>
+  <div class="body">
+    <div class="screens">
+      <div class="shot"><div class="ph">
+        <div class="sb"><span>9:41</span><span>●●● ▮</span></div>
+        <h2 style="margin-top:20px">Welcome back</h2>
+        <p>Log in to see your trips.</p>
+        <div><span class="lbl">Email</span><div class="in">maria@gmail.com</div></div>
+        <div><span class="lbl">Password</span><div class="in">••••••••</div></div>
+        <div class="row rel" style="justify-content:flex-start"><span class="chk">✓</span><span>Keep me logged in for 30 days</span><b class="m">4</b></div>
+        <div class="rel"><div class="btn big">Log in</div><b class="m">1</b></div>
+        <p style="text-align:center"><span class="link">Forgot password?</span></p>
+        <p style="text-align:center;margin-top:auto">New here? <span class="link">Create an account</span></p>
+      </div><span>Log in</span></div>
+
+      <div class="shot"><div class="ph">
+        <div class="sb"><span>9:41</span><span>●●● ▮</span></div>
+        <h2 style="margin-top:20px">Welcome back</h2>
+        <div class="alert rel">That email and password don't match. Check for typos or <span class="link">reset your password</span>.<b class="m">3</b></div>
+        <div><span class="lbl">Email</span><div class="in">maria@gmail.com</div></div>
+        <div><span class="lbl">Password</span><div class="in err">••••</div></div>
+        <div class="btn big">Log in</div>
+      </div><span>Failed attempt</span></div>
+
+      <div class="shot"><div class="ph">
+        <div class="sb"><span>9:41</span><span>●●● ▮</span></div>
+        <div class="nav"><span class="muted">Trips / All</span><span class="av">MR</span></div>
+        <h2 class="rel">Where to next?<b class="m" style="right:-6px">2</b></h2>
+        <div class="card fill"><b>Barcelona girls' trip</b><span>Jun 12 – 19</span></div>
+        <div class="card fill"><b>Cabin weekend</b><span>Aug 2 – 4</span></div>
+        <p class="sm muted">Or straight into the trip, if they came from an invite link.</p>
+      </div><span>After login: dashboard</span></div>
+    </div>
+    <div class="notes">
+      <p class="story">As a returning user, I want to log in with my email and password, so that I can quickly get back to my trips.</p>
+      <h3>Acceptance criteria</h3>
+      <ol>
+        <li><b class="m">1</b>Log in with registered email and password.</li>
+        <li><b class="m">2</b>Success goes to the trip dashboard, or into a specific trip when following an invite link.</li>
+        <li><b class="m">3</b>Failed attempts show plain-language guidance and account recovery.</li>
+        <li><b class="m">4</b>Session persists across visits (30-day token).</li>
+      </ol>
+      <p class="tag">Related: US-001</p>
+    </div>
+  </div>
+</section>
+
+<section class="sheet" id="us-003">
+  <div class="head"><span class="id">US-003</span><h1>Create a trip workspace</h1><span class="role">Trip Organizer</span></div>
+  <div class="body">
+    <div class="screens">
+      <div class="shot"><div class="ph">
+        <div class="sb"><span>9:41</span><span>●●● ▮</span></div>
+        <div class="nav"><span class="muted">Trips / All</span><span class="av">IP</span></div>
+        <h2>Where to next?</h2>
+        <div class="card fill"><b>Barcelona girls' trip</b><span>Jun 12 – 19 · 6 members</span></div>
+        <div class="card fill"><b>Cabin weekend</b><span>Aug 2 – 4 · 4 members</span></div>
+        <div class="rel" style="margin-top:auto"><div class="btn big">+ New trip</div><b class="m">4</b></div>
+      </div><span>Step 1: trip list</span></div>
+
+      <div class="shot"><div class="ph">
+        <div class="sb"><span>9:41</span><span>●●● ▮</span></div>
+        <h2>Where to next?</h2>
+        <div class="dim"></div>
+        <div class="sheetm">
+          <div class="row"><b style="font-size:14px">New trip</b><span>✕</span></div>
+          <div class="rel"><span class="lbl">Trip name</span><div class="in">Lisbon for Mom's 60th</div><b class="m">2</b></div>
+          <div><span class="lbl">Destination <span class="opt">(optional)</span></span><div class="in">Lisbon, Portugal</div></div>
+          <div class="grid2"><div><span class="lbl">Start <span class="opt">(optional)</span></span><div class="in" style="color:#999">Date</div></div><div><span class="lbl">End <span class="opt">(optional)</span></span><div class="in" style="color:#999">Date</div></div></div>
+          <div class="rel"><div class="btn big">Create trip</div><b class="m">1</b></div>
+        </div>
+      </div><span>Step 2: one short form</span></div>
+
+      <div class="shot"><div class="ph">
+        <div class="sb"><span>9:41</span><span>●●● ▮</span></div>
+        <div class="nav"><span>‹ Trips</span><span class="av">IP</span></div>
+        <h2>Lisbon for Mom's 60th</h2>
+        <div class="row" style="justify-content:flex-start;gap:4px"><span class="chip">Dates TBD</span><span class="chip">1 going</span><span class="chip dark">+ Invite</span></div>
+        <div class="card fill"><b>Budget</b><span>No expenses yet</span></div>
+        <div class="grid2"><div class="card fill" style="height:80px"><b>Calendar</b><span>Nothing planned</span></div><div class="card fill" style="height:80px"><b>Gallery</b><span>0 photos</span></div></div>
+        <div class="tabs rel"><span class="on">Home</span><span>Budget</span><span>Calendar</span><span>Photos</span><b class="m" style="top:-8px">3</b></div>
+      </div><span>Step 3: new workspace</span></div>
+    </div>
+    <div class="notes">
+      <p class="story">As a Trip Organizer, I want to create a new trip workspace in a few steps, so that I can start inviting my group without an exhaustive setup.</p>
+      <h3>Acceptance criteria</h3>
+      <ol>
+        <li><b class="m">1</b>Create with a title, optional destination and optional dates.</li>
+        <li><b class="m">2</b>Only the title is required.</li>
+        <li><b class="m">3</b>Redirects straight to the workspace with Budget, Calendar and Gallery tabs.</li>
+        <li><b class="m">4</b>Setup completes in 2–3 steps (list → form → workspace).</li>
+      </ol>
+      <p class="tag">Related: US-001, US-004, US-007</p>
+    </div>
+  </div>
+</section>
+
+<section class="sheet" id="us-004">
+  <div class="head"><span class="id">US-004</span><h1>Invite group members</h1><span class="role">Trip Organizer</span></div>
+  <div class="body">
+    <div class="screens">
+      <div class="shot"><div class="ph">
+        <div class="sb"><span>9:41</span><span>●●● ▮</span></div>
+        <div class="nav"><span>‹ Barcelona</span><span></span></div>
+        <h2>Invite people</h2>
+        <div class="card rel"><span class="lbl">Share this link</span><div class="in" style="color:#555">onetrip.app/join/k8F2…</div>
+          <div class="grid2"><div class="btn sec">Copy</div><div class="btn">Share</div></div><b class="m" style="top:6px">1</b></div>
+        <div class="rel"><span class="lbl">Or invite by email</span><div class="row"><div class="in" style="flex:1">alex@email.com</div><div class="btn" style="width:56px">Send</div></div></div>
+        <div class="rel"><div class="btn sec">Reset link</div><b class="m">4</b></div>
+        <p class="sm muted">Resetting stops the old link from working.</p>
+      </div><span>Share link or email</span></div>
+
+      <div class="shot"><div class="ph">
+        <div class="sb"><span>9:41</span><span>●●● ▮</span></div>
+        <div class="nav"><span>‹ Barcelona</span><span></span></div>
+        <h2 class="rel">Members<b class="m" style="right:-6px">3</b></h2>
+        <span class="lbl">Joined (3)</span>
+        <div class="row"><span class="av">IP</span><span style="flex:1">Isa (you) · Organizer</span></div>
+        <div class="row"><span class="av">MR</span><span style="flex:1">Maria</span></div>
+        <div class="row"><span class="av">AL</span><span style="flex:1">Alex</span></div>
+        <span class="lbl" style="margin-top:6px">Pending (2)</span>
+        <div class="row"><span class="av muted">?</span><span style="flex:1" class="muted">jo@email.com</span><span class="chip">Invited</span></div>
+        <div class="row"><span class="av muted">?</span><span style="flex:1" class="muted">sam@email.com</span><span class="chip">Invited</span></div>
+      </div><span>Active vs pending</span></div>
+
+      <div class="shot"><div class="ph">
+        <div class="sb"><span>9:41</span><span>●●● ▮</span></div>
+        <div class="img" style="height:150px;margin-top:20px"></div>
+        <div class="card rel"><b>Join Barcelona girls' trip on OneTrip</b><span class="muted">onetrip.app/join/k8F2…</span><b class="m" style="top:6px">2</b></div>
+        <p class="sm muted">Link preview in a chat app. Opens in the browser, no app download.</p>
+      </div><span>Link in group chat</span></div>
+    </div>
+    <div class="notes">
+      <p class="story">As a Trip Organizer, I want to invite people by email or shareable link, so the whole group can join without being walked through setup.</p>
+      <h3>Acceptance criteria</h3>
+      <ol>
+        <li><b class="m">1</b>Generate one shareable link or send email invites.</li>
+        <li><b class="m">2</b>The link opens a join screen in the browser, no app download.</li>
+        <li><b class="m">3</b>Organizer sees active members vs pending invites.</li>
+        <li><b class="m">4</b>Organizer can revoke or regenerate the link anytime.</li>
+      </ol>
+      <p class="tag">Related: US-003, US-005, US-007</p>
+    </div>
+  </div>
+</section>
+
+<section class="sheet" id="us-005">
+  <div class="head"><span class="id">US-005</span><h1>Join a trip via invite link</h1><span class="role">Trip Member</span></div>
+  <div class="body">
+    <div class="screens">
+      <div class="shot"><div class="ph">
+        <div class="sb"><span>9:41</span><span>●●● ▮</span></div>
+        <p class="muted" style="margin-top:14px">You're invited to</p>
+        <h2 class="rel">Barcelona girls' trip<b class="m" style="right:-6px">1</b></h2>
+        <div class="img" style="height:110px"></div>
+        <div class="card"><span>Jun 12 – 19 · Barcelona</span><span>Organized by Isa · 5 going</span></div>
+        <div class="rel" style="margin-top:auto"><div class="btn big">Join trip</div><b class="m">2</b></div>
+      </div><span>Logged in: one tap</span></div>
+
+      <div class="shot"><div class="ph">
+        <div class="sb"><span>9:41</span><span>●●● ▮</span></div>
+        <p class="muted" style="margin-top:14px">You're invited to</p>
+        <h2>Barcelona girls' trip</h2>
+        <div class="card"><span>Jun 12 – 19 · Barcelona</span></div>
+        <div class="rel"><p><b>Create an account or log in to join.</b> You'll go straight into the trip after.</p><b class="m" style="top:0">3</b></div>
+        <div class="btn big">Create account</div>
+        <div class="btn sec">Log in</div>
+      </div><span>Logged out</span></div>
+
+      <div class="shot"><div class="ph">
+        <div class="sb"><span>9:41</span><span>●●● ▮</span></div>
+        <div class="img" style="height:110px;margin-top:30px"></div>
+        <h2 style="text-align:center" class="rel">This invite link doesn't work anymore<b class="m" style="right:-6px">4</b></h2>
+        <p style="text-align:center">It may have expired or been reset. Ask the organizer to send you a new link.</p>
+        <div class="btn sec">Go to OneTrip</div>
+      </div><span>Invalid or expired link</span></div>
+    </div>
+    <div class="notes">
+      <p class="story">As a Trip Member, I want to join a trip by clicking a shared link, so that I can access group details without complicated registration.</p>
+      <h3>Acceptance criteria</h3>
+      <ol>
+        <li><b class="m">1</b>A valid link shows the trip overview and invitation prompt.</li>
+        <li><b class="m">2</b>Logged-in users join right away with "Join".</li>
+        <li><b class="m">3</b>Logged-out users get a short sign-up / log-in, then land in the trip.</li>
+        <li><b class="m">4</b>Invalid or expired links show a clear notice to ask for a new invite.</li>
+      </ol>
+      <p class="tag">Related: US-004, US-006</p>
+    </div>
+  </div>
+</section>
+
+<section class="sheet" id="us-006">
+  <div class="head"><span class="id">US-006</span><h1>Guided join for low-tech users</h1><span class="role">Non-Technical Attendee</span></div>
+  <div class="body">
+    <div class="screens">
+      <div class="shot"><div class="ph">
+        <div class="sb"><span>9:41</span><span>●●● ▮</span></div>
+        <h2 style="font-size:20px;margin-top:14px" class="rel">Isa invited you to Barcelona<b class="m" style="right:-6px">1</b></h2>
+        <p style="font-size:13px;color:#333">Type your name and email, then tap the big button. That's it.</p>
+        <div class="rel"><span class="lbl" style="font-size:12px">Your name</span><div class="in" style="height:38px">Rosa</div><b class="m">2</b></div>
+        <div><span class="lbl" style="font-size:12px">Your email</span><div class="in err" style="height:38px">rosa@gmail</div><div class="errt rel" style="font-size:11px">Add the end of your email, like @gmail.com<b class="m" style="top:0">3</b></div></div>
+        <div class="btn big dark" style="height:52px;font-size:15px;margin-top:auto">Join the trip</div>
+      </div><span>Single join screen</span></div>
+
+      <div class="shot"><div class="ph">
+        <div class="sb"><span>9:41</span><span>●●● ▮</span></div>
+        <h2>Barcelona girls' trip</h2>
+        <div class="dim"></div>
+        <div class="sheetm rel">
+          <b style="font-size:14px">Welcome, Rosa! Here's where things are:</b><b class="m" style="top:10px">4</b>
+          <div class="card"><b>Budget</b><span>Who paid for what, and who owes who.</span></div>
+          <div class="card"><b>Calendar</b><span>Where to be, and when.</span></div>
+          <div class="card"><b>Photos</b><span>Everyone's trip pictures in one place.</span></div>
+          <div class="btn big">Got it</div>
+          <p class="sm muted" style="text-align:center">Skip</p>
+        </div>
+      </div><span>Optional orientation</span></div>
+    </div>
+    <div class="notes">
+      <p class="story">As a Non-Technical Attendee, I want a simple, clearly guided way to join from an invite link, so I can participate without someone walking me through it.</p>
+      <h3>Acceptance criteria</h3>
+      <ol>
+        <li><b class="m">1</b>Large, high-contrast buttons and plain wording, no jargon.</li>
+        <li><b class="m">2</b>Onboarding fits on one screen, no nested pop-ups.</li>
+        <li><b class="m">3</b>Errors say how to fix it, never show error codes.</li>
+        <li><b class="m">4</b>First-time users see an optional one-line guide to Budget, Calendar and Photos.</li>
+      </ol>
+      <p class="tag">Iteration 2 · Related: US-005, US-011, US-015</p>
+    </div>
+  </div>
+</section>
+
+<section class="sheet" id="us-007">
+  <div class="head"><span class="id">US-007</span><h1>Keep the trip private</h1><span class="role">Trip Organizer</span></div>
+  <div class="body">
+    <div class="screens">
+      <div class="shot"><div class="ph">
+        <div class="sb"><span>9:41</span><span>●●● ▮</span></div>
+        <div class="nav"><span>‹ Barcelona</span><span></span></div>
+        <h2>Trip settings</h2>
+        <div class="card fill rel"><b>🔒 Private trip</b><span>Only people you invite can see this trip. It never shows up in search.</span><b class="m" style="top:6px">1</b></div>
+        <span class="lbl rel">Members<b class="m" style="right:-6px;top:-3px">2</b></span>
+        <div class="row"><span class="av">MR</span><span style="flex:1">Maria</span><span class="chip">Remove</span></div>
+        <div class="row"><span class="av">AL</span><span style="flex:1">Alex</span><span class="chip">Remove</span></div>
+        <div class="row rel"><span class="av">JD</span><span style="flex:1">Jordan</span><span class="chip dark">Remove</span><b class="m" style="right:-8px;top:-10px">3</b></div>
+      </div><span>Privacy and members</span></div>
+
+      <div class="shot"><div class="ph">
+        <div class="sb"><span>9:41</span><span>●●● ▮</span></div>
+        <h2>Trip settings</h2>
+        <div class="dim"></div>
+        <div class="sheetm">
+          <b style="font-size:14px">Remove Jordan?</b>
+          <p>Jordan won't be able to see this trip's budget, plans or photos anymore.</p>
+          <div class="btn big">Remove</div>
+          <div class="btn sec">Cancel</div>
+        </div>
+      </div><span>Confirm removal</span></div>
+
+      <div class="shot"><div class="ph">
+        <div class="sb"><span>9:41</span><span>●●● ▮</span></div>
+        <div class="img" style="height:110px;margin-top:30px"></div>
+        <h2 style="text-align:center" class="rel">You don't have access to this trip<b class="m" style="right:-6px">4</b></h2>
+        <p style="text-align:center">This trip is private. Log in, or ask the organizer for an invite link.</p>
+        <div class="btn big">Log in</div>
+      </div><span>Not a member / logged out</span></div>
+    </div>
+    <div class="notes">
+      <p class="story">As a Trip Organizer, I want my trip private and visible only to people I've invited, so our expenses, plans and photos stay in the group.</p>
+      <h3>Acceptance criteria</h3>
+      <ol>
+        <li><b class="m">1</b>Private by default, no public search.</li>
+        <li><b class="m">2</b>Only confirmed members can view or change trip data.</li>
+        <li><b class="m">3</b>Organizer can remove people, which revokes access right away.</li>
+        <li><b class="m">4</b>Unauthorized visits to a trip URL show an access screen.</li>
+      </ol>
+      <p class="tag">Related: US-003, US-004</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Feature area 2: Budgeting and expense splitting ============ -->
+
+<section class="sheet" id="us-008">
+  <div class="head"><span class="id">US-008</span><h1>Log a shared expense</h1><span class="role">Trip Member · Trip Organizer</span></div>
+  <div class="body">
+    <div class="screens">
+      <div class="shot"><div class="ph">
+        <div class="sb"><span>9:41</span><span>●●● ▮</span></div>
+        <h2>Budget</h2>
+        <div class="dim"></div>
+        <div class="sheetm" style="top:60px">
+          <div class="row"><b style="font-size:14px">Add expense</b><span>✕</span></div>
+          <div class="rel"><span class="lbl">What was it?</span><div class="in">Tapas dinner</div><b class="m">1</b></div>
+          <div class="rel"><span class="lbl">Amount</span><div class="in">$ 180.00</div><b class="m">2</b></div>
+          <div><span class="lbl">Date</span><div class="in">Jun 13</div></div>
+          <div><span class="lbl">Paid by</span><div class="in" style="justify-content:space-between">Maria <span>▾</span></div></div>
+          <div><span class="lbl">Split</span><div class="in">Equally between 6 ›</div></div>
+          <div class="btn big">Add expense</div>
+        </div>
+      </div><span>Add expense form</span></div>
+
+      <div class="shot"><div class="ph">
+        <div class="sb"><span>9:41</span><span>●●● ▮</span></div>
+        <div class="alert rel" style="text-align:center;font-weight:600">✓ Expense added<b class="m" style="top:6px">4</b></div>
+        <h2>Budget</h2>
+        <span class="lbl rel">All expenses<b class="m" style="right:-6px;top:-3px">3</b></span>
+        <div class="card"><div class="row"><b>Tapas dinner</b><b>$180.00</b></div><span class="muted">Jun 13 · Paid by Maria</span></div>
+        <div class="card"><div class="row"><b>Taxi from airport</b><b>$54.00</b></div><span class="muted">Jun 12 · Paid by Isa</span></div>
+        <div class="card"><div class="row"><b>Groceries</b><b>$72.40</b></div><span class="muted">Jun 12 · Paid by Alex</span></div>
+        <div class="btn big" style="margin-top:auto">+ Add expense</div>
+      </div><span>Shared ledger</span></div>
+    </div>
+    <div class="notes">
+      <p class="story">As a Trip Member, I want to log an expense with amount, description, payer and date, so out-of-pocket costs are recorded in one shared place.</p>
+      <h3>Acceptance criteria</h3>
+      <ol>
+        <li><b class="m">1</b>Enter description, total, date and who paid.</li>
+        <li><b class="m">2</b>Amounts are stored as whole cents (no rounding errors). Backend rule, not visible.</li>
+        <li><b class="m">3</b>New entries post to the shared ledger in date order.</li>
+        <li><b class="m">4</b>Visual confirmation after submitting.</li>
+      </ol>
+      <p class="tag">Related: US-009, US-010</p>
+    </div>
+  </div>
+</section>
+
+<section class="sheet" id="us-009">
+  <div class="head"><span class="id">US-009</span><h1>Split evenly or by custom amount</h1><span class="role">Trip Member · Trip Organizer</span></div>
+  <div class="body">
+    <div class="screens">
+      <div class="shot"><div class="ph">
+        <div class="sb"><span>9:41</span><span>●●● ▮</span></div>
+        <div class="nav"><span>‹ Add expense</span><span></span></div>
+        <h2>Split $100.00</h2>
+        <div class="rel"><div class="toggle"><span class="on">Equally</span><span>Custom</span></div><b class="m" style="top:-8px;right:-6px">1</b></div>
+        <div class="row"><span class="chk">✓</span><span style="flex:1">Isa (paid)</span><b>$33.34</b></div>
+        <div class="row"><span class="chk">✓</span><span style="flex:1">Maria</span><b>$33.33</b></div>
+        <div class="row"><span class="chk">✓</span><span style="flex:1">Alex</span><b>$33.33</b></div>
+        <div class="row rel"><span class="chk"></span><span style="flex:1" class="muted">Jordan (didn't join)</span><span class="muted" style="margin-right:14px">—</span><b class="m" style="right:-10px;top:-1px">2</b></div>
+        <p class="sm muted rel">The extra 1¢ goes to the person who paid.<b class="m" style="top:-3px">5</b></p>
+        <div class="btn big" style="margin-top:auto">Save split</div>
+      </div><span>Even split, one unchecked</span></div>
+
+      <div class="shot"><div class="ph">
+        <div class="sb"><span>9:41</span><span>●●● ▮</span></div>
+        <div class="nav"><span>‹ Add expense</span><span></span></div>
+        <h2>Split $100.00</h2>
+        <div class="rel"><div class="toggle"><span>Equally</span><span class="on">Custom</span></div><b class="m" style="top:-8px;right:-6px">3</b></div>
+        <div class="row"><span style="flex:1">Isa</span><div class="in" style="width:80px">$ 50.00</div></div>
+        <div class="row"><span style="flex:1">Maria</span><div class="in" style="width:80px">$ 30.00</div></div>
+        <div class="row"><span style="flex:1">Alex</span><div class="in" style="width:80px">$ 15.00</div></div>
+        <div class="alert rel"><b>$5.00 left to assign.</b> Amounts need to add up to $100.00.<b class="m" style="top:6px">4</b></div>
+        <div class="btn big dis" style="margin-top:auto">Save split</div>
+      </div><span>Custom, doesn't add up</span></div>
+    </div>
+    <div class="notes">
+      <p class="story">As a Trip Member, I want to split evenly or assign custom amounts, so costs are shared fairly according to who participated.</p>
+      <h3>Acceptance criteria</h3>
+      <ol>
+        <li><b class="m">1</b>Defaults to an equal split among all members.</li>
+        <li><b class="m">2</b>Unchecking a member recalculates the even shares.</li>
+        <li><b class="m">3</b>Custom mode takes exact amounts per person.</li>
+        <li><b class="m">4</b>Saving is blocked until custom amounts equal the total.</li>
+        <li><b class="m">5</b>Leftover cents go to the payer.</li>
+      </ol>
+      <p class="tag">Iteration 2 · Related: US-008, US-010</p>
+    </div>
+  </div>
+</section>
+
+<section class="sheet" id="us-010">
+  <div class="head"><span class="id">US-010</span><h1>View running balance</h1><span class="role">Trip Member · Trip Organizer · Non-Technical Attendee</span></div>
+  <div class="body">
+    <div class="screens">
+      <div class="shot"><div class="ph">
+        <div class="sb"><span>9:41</span><span>●●● ▮</span></div>
+        <div class="nav"><span>‹ Barcelona</span><span></span></div>
+        <h2>Budget</h2>
+        <div class="card fill rel" style="padding:14px"><span>Your balance</span><span class="big">You're owed $42.50</span><b class="m" style="top:8px">1</b></div>
+        <span class="lbl rel">Latest expenses<b class="m" style="right:-6px;top:-3px">2</b></span>
+        <div class="card"><div class="row"><b>Tapas dinner</b><b>$180.00</b></div><span class="muted">Paid by Maria · your share $30.00</span></div>
+        <div class="card"><div class="row"><b>Taxi from airport</b><b>$54.00</b></div><span class="muted">Paid by you · others owe $45.00</span></div>
+        <p class="sm muted rel" style="margin-top:auto;text-align:center">Group check: all balances add up to $0.00 ✓<b class="m" style="top:-3px">3</b></p>
+        <div class="tabs"><span>Home</span><span class="on">Budget</span><span>Calendar</span><span>Photos</span></div>
+      </div><span>Budget tab</span></div>
+
+      <div class="shot"><div class="ph">
+        <div class="sb"><span>9:41</span><span>●●● ▮</span></div>
+        <div class="nav"><span>‹ Barcelona</span><span></span></div>
+        <h2>Budget</h2>
+        <div class="card fill" style="padding:14px"><span>Your balance</span><span class="big">You owe $12.50</span></div>
+        <div class="alert">Updated just now: Maria added "Museum tickets $90.00"</div>
+        <p class="sm muted">Balance changes instantly when any expense is added, edited or deleted.</p>
+      </div><span>After a new expense</span></div>
+    </div>
+    <div class="notes">
+      <p class="story">As a Trip Member, I want an up-to-date running balance, so I know if I'm owed money or owe the group.</p>
+      <h3>Acceptance criteria</h3>
+      <ol>
+        <li><b class="m">1</b>Personal net balance shown prominently at the top.</li>
+        <li><b class="m">2</b>Updates immediately when expenses are added, edited or removed.</li>
+        <li><b class="m">3</b>All member balances always sum to zero.</li>
+      </ol>
+      <p class="tag">Related: US-008, US-009, US-011</p>
+    </div>
+  </div>
+</section>
+
+<section class="sheet" id="us-011">
+  <div class="head"><span class="id">US-011</span><h1>Simplified balance summary</h1><span class="role">Non-Technical Attendee · Trip Member</span></div>
+  <div class="body">
+    <div class="screens">
+      <div class="shot"><div class="ph">
+        <div class="sb"><span>9:41</span><span>●●● ▮</span></div>
+        <div class="nav"><span>‹ Budget</span><span></span></div>
+        <h2 class="rel">Who owes what<b class="m" style="right:-6px">2</b></h2>
+        <div class="grid2 rel">
+          <div class="card fill"><span class="av">IP</span><b>Isa</b><span>Owed $42.50</span></div>
+          <div class="card fill"><span class="av">MR</span><b>Maria</b><span>Owed $35.00</span></div>
+          <div class="card"><span class="av">AL</span><b>Alex</b><span>Owes $20.00</span></div>
+          <div class="card"><span class="av">JD</span><b>Jordan</b><span>Owes $57.50</span></div>
+          <b class="m" style="top:-8px;right:-6px">1</b>
+        </div>
+        <p class="sm muted">Tap a person to see their costs.</p>
+      </div><span>One card per person</span></div>
+
+      <div class="shot"><div class="ph">
+        <div class="sb"><span>9:41</span><span>●●● ▮</span></div>
+        <div class="nav"><span>‹ Who owes what</span><span></span></div>
+        <div class="row" style="justify-content:flex-start"><span class="av">AL</span><h2 class="rel">Alex owes $20.00<b class="m" style="right:-22px">3</b></h2></div>
+        <div class="card"><div class="row"><b>Tapas dinner</b><b>$30.00</b></div><span class="muted">Alex's share · paid by Maria</span></div>
+        <div class="card"><div class="row"><b>Taxi from airport</b><b>$9.00</b></div><span class="muted">Alex's share · paid by Isa</span></div>
+        <div class="card"><div class="row"><b>Groceries</b><b>−$19.00</b></div><span class="muted">Alex paid $72.40 for everyone</span></div>
+      </div><span>Itemized history</span></div>
+    </div>
+    <div class="notes">
+      <p class="story">As a Non-Technical Attendee, I want a plain-language summary of who owes what in clean cards, so I understand our finances without accounting charts.</p>
+      <h3>Acceptance criteria</h3>
+      <ol>
+        <li><b class="m">1</b>One card per person: "Owed $X.XX" or "Owes $X.XX".</li>
+        <li><b class="m">2</b>No accounting words like "debit" or "credit".</li>
+        <li><b class="m">3</b>Tapping a card shows that person's itemized costs.</li>
+      </ol>
+      <p class="tag">Iteration 2 · Related: US-006, US-010, US-012</p>
+    </div>
+  </div>
+</section>
+
+<section class="sheet" id="us-012">
+  <div class="head"><span class="id">US-012</span><h1>Settle up at the end of the trip</h1><span class="role">Trip Organizer · Trip Member</span></div>
+  <div class="body">
+    <div class="screens">
+      <div class="shot"><div class="ph">
+        <div class="sb"><span>9:41</span><span>●●● ▮</span></div>
+        <div class="nav"><span>‹ Budget</span><span></span></div>
+        <h2>Settle up</h2>
+        <p class="rel"><b>3 payments</b> settle everyone (4 people).<b class="m" style="top:0">2</b></p>
+        <div class="card rel"><b>Jordan pays Isa $42.50</b><div class="btn sec" style="height:28px">Mark as paid</div><b class="m" style="top:6px">1</b></div>
+        <div class="card"><b>Jordan pays Maria $15.00</b><div class="btn sec" style="height:28px">Mark as paid</div></div>
+        <div class="card"><b>Alex pays Maria $20.00</b><div class="btn sec" style="height:28px">Mark as paid</div></div>
+        <div class="alert rel sm" style="margin-top:auto">OneTrip doesn't send money. Pay each other with your usual app, then mark it here.<b class="m" style="top:6px">4</b></div>
+      </div><span>Suggested payments</span></div>
+
+      <div class="shot"><div class="ph">
+        <div class="sb"><span>9:41</span><span>●●● ▮</span></div>
+        <div class="nav"><span>‹ Budget</span><span></span></div>
+        <h2>Settle up</h2>
+        <p><b>2 payments</b> left.</p>
+        <div class="card fill rel"><div class="row"><b class="muted" style="text-decoration:line-through">Jordan pays Isa $42.50</b><span class="chip">✓ Paid</span></div><b class="m" style="top:-8px">3</b></div>
+        <div class="card"><b>Jordan pays Maria $15.00</b><div class="btn sec" style="height:28px">Mark as paid</div></div>
+        <div class="card"><b>Alex pays Maria $20.00</b><div class="btn sec" style="height:28px">Mark as paid</div></div>
+      </div><span>After marking one paid</span></div>
+    </div>
+    <div class="notes">
+      <p class="story">As a Trip Organizer, I want the fewest payments needed to zero out balances, so the group settles quickly without circular transfers.</p>
+      <h3>Acceptance criteria</h3>
+      <ol>
+        <li><b class="m">1</b>Shows an optimized list: "A pays B $30.00".</li>
+        <li><b class="m">2</b>Never more than N−1 payments for N people.</li>
+        <li><b class="m">3</b>Users can mark a payment "Settled" to update remaining totals.</li>
+        <li><b class="m">4</b>Clearly states it's a tracker and doesn't move money.</li>
+      </ol>
+      <p class="tag">Iteration 2 · Related: US-010, US-011</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Feature area 3: Shared itinerary calendar ============ -->
+
+<section class="sheet" id="us-013">
+  <div class="head"><span class="id">US-013</span><h1>Add an event to the shared calendar</h1><span class="role">Trip Member · Trip Organizer</span></div>
+  <div class="body">
+    <div class="screens">
+      <div class="shot"><div class="ph">
+        <div class="sb"><span>9:41</span><span>●●● ▮</span></div>
+        <h2>Calendar</h2>
+        <div class="dim"></div>
+        <div class="sheetm" style="top:56px">
+          <div class="row"><b style="font-size:14px">Add event</b><span>✕</span></div>
+          <div class="rel"><span class="lbl">Title</span><div class="in">Sagrada Família</div><b class="m">1</b></div>
+          <div class="rel"><span class="lbl">Date</span><div class="in err">Jun 22</div><div class="errt">Pick a date during the trip: Jun 12 – 19.</div><b class="m">2</b></div>
+          <div class="grid2"><div><span class="lbl">Start</span><div class="in">10:00</div></div><div><span class="lbl">End</span><div class="in">11:30</div></div></div>
+          <div><span class="lbl">Location <span class="opt">(optional)</span></span><div class="in">Carrer de Mallorca, 401</div></div>
+          <div class="btn big">Add event</div>
+        </div>
+      </div><span>Add event dialog</span></div>
+
+      <div class="shot"><div class="ph">
+        <div class="sb"><span>9:41</span><span>●●● ▮</span></div>
+        <div class="nav"><span>‹ Barcelona</span><span></span></div>
+        <h2>Calendar</h2>
+        <div class="toggle"><span class="on">Day</span><span>Week</span></div>
+        <div class="row"><span>‹</span><b>Tue, Jun 14</b><span>›</span></div>
+        <div class="card rel"><div class="row"><b>Sagrada Família</b><span class="chip">New</span></div><span class="muted">10:00 – 11:30 · Carrer de Mallorca</span><b class="m" style="top:-8px">3</b></div>
+        <div class="card"><b>Lunch at La Boqueria</b><span class="muted">13:30 – 14:30</span></div>
+        <div class="card"><b>Bunkers del Carmel</b><span class="muted">18:00 – 20:00</span></div>
+        <div class="btn big" style="margin-top:auto">+ Add event</div>
+        <div class="tabs"><span>Home</span><span>Budget</span><span class="on">Calendar</span><span>Photos</span></div>
+      </div><span>Shared timeline (Day view)</span></div>
+    </div>
+    <div class="notes">
+      <p class="story">As a Trip Member, I want to add an activity with title, time and location, so the whole group sees upcoming plans.</p>
+      <h3>Acceptance criteria</h3>
+      <ol>
+        <li><b class="m">1</b>Enter title, date, start time, end time, optional location.</li>
+        <li><b class="m">2</b>Date must fall within the trip's start and end dates.</li>
+        <li><b class="m">3</b>New events appear in time order for all members.</li>
+      </ol>
+      <p class="tag">Related: US-003, US-014, US-015</p>
+    </div>
+  </div>
+</section>
+
+<section class="sheet" id="us-014">
+  <div class="head"><span class="id">US-014</span><h1>Log an event and its cost together</h1><span class="role">Trip Member · Trip Organizer</span></div>
+  <div class="body">
+    <div class="screens">
+      <div class="shot"><div class="ph">
+        <div class="sb"><span>9:41</span><span>●●● ▮</span></div>
+        <h2>Calendar</h2>
+        <div class="dim"></div>
+        <div class="sheetm" style="top:36px">
+          <div class="row"><b style="font-size:14px">Add event</b><span>✕</span></div>
+          <div><span class="lbl">Title</span><div class="in">Lunch at La Boqueria</div></div>
+          <div class="grid2"><div><span class="lbl">Date</span><div class="in">Jun 14</div></div><div><span class="lbl">Time</span><div class="in">13:30</div></div></div>
+          <div class="row rel"><b>Log cost to budget</b><span class="sw"></span><b class="m" style="right:36px;top:0">1</b></div>
+          <div class="card fill rel"><span class="lbl">Total cost</span><div class="in" style="background:#fff">$ 96.00</div><span class="lbl">Paid by</span><div class="in" style="background:#fff">Isa ▾</div><span class="lbl">Split</span><div class="in" style="background:#fff">Equally between 6 ›</div><b class="m" style="top:6px">2</b></div>
+          <div class="rel"><div class="btn big">Save event and expense</div><b class="m">3</b></div>
+        </div>
+      </div><span>Toggle reveals cost fields</span></div>
+
+      <div class="shot"><div class="ph">
+        <div class="sb"><span>9:41</span><span>●●● ▮</span></div>
+        <div class="nav"><span>‹ Barcelona</span><span></span></div>
+        <h2>Calendar</h2>
+        <div class="row"><span>‹</span><b>Tue, Jun 14</b><span>›</span></div>
+        <div class="card"><b>Sagrada Família</b><span class="muted">10:00 – 11:30</span></div>
+        <div class="card rel"><div class="row"><b>Lunch at La Boqueria</b><span class="chip dark">$96 ›</span></div><span class="muted">13:30 – 14:30 · tap price to see expense</span><b class="m" style="top:-8px">4</b></div>
+        <div class="card"><b>Bunkers del Carmel</b><span class="muted">18:00 – 20:00</span></div>
+        <div class="tabs" style="margin-top:auto"><span>Home</span><span>Budget</span><span class="on">Calendar</span><span>Photos</span></div>
+      </div><span>Price badge links to budget</span></div>
+    </div>
+    <div class="notes">
+      <p class="story">As a Trip Member, I want to log an activity and its expense in one submission, so I don't jump between tabs to keep plans and budget aligned.</p>
+      <h3>Acceptance criteria</h3>
+      <ol>
+        <li><b class="m">1</b>Event form has an optional "Log cost to budget" toggle.</li>
+        <li><b class="m">2</b>Turning it on shows cost, payer and split fields.</li>
+        <li><b class="m">3</b>Event and expense are saved together (both or neither).</li>
+        <li><b class="m">4</b>The calendar item shows a price badge linking to the budget entry.</li>
+      </ol>
+      <p class="tag">Iteration 2 · Related: US-008, US-009, US-013</p>
+    </div>
+  </div>
+</section>
+
+<section class="sheet" id="us-015">
+  <div class="head"><span class="id">US-015</span><h1>View upcoming trip plans</h1><span class="role">Non-Technical Attendee · Trip Member</span></div>
+  <div class="body">
+    <div class="screens">
+      <div class="shot"><div class="ph">
+        <div class="sb"><span>9:41</span><span>●●● ▮</span></div>
+        <div class="nav"><span>‹ Barcelona</span><span></span></div>
+        <h2>Our plans</h2>
+        <span class="lbl rel" style="font-size:12px">Day 1 · Fri, Jun 12<b class="m" style="right:-6px;top:-3px">1</b></span>
+        <div class="card rel"><b style="font-size:14px">14:00 · Check in</b><span>Hotel Casa Bonay</span><b class="m" style="top:-8px">2</b></div>
+        <div class="card"><b style="font-size:14px">20:30 · Welcome dinner</b><span>Cervecería Catalana</span></div>
+        <span class="lbl" style="font-size:12px">Day 2 · Sat, Jun 13</span>
+        <div class="card fill rel"><span style="font-size:13px">No scheduled activities</span><b class="m" style="top:-8px">3</b></div>
+        <span class="lbl" style="font-size:12px">Day 3 · Sun, Jun 14</span>
+        <div class="card"><b style="font-size:14px">10:00 · Sagrada Família</b><span>Carrer de Mallorca, 401</span></div>
+      </div><span>Agenda by day</span></div>
+    </div>
+    <div class="notes">
+      <p class="story">As a Non-Technical Attendee, I want a simple daily timeline of our schedule, so I know where to be and when.</p>
+      <h3>Acceptance criteria</h3>
+      <ol>
+        <li><b class="m">1</b>Agenda grouped by trip day, in order.</li>
+        <li><b class="m">2</b>Large, legible times, titles and locations.</li>
+        <li><b class="m">3</b>Empty days say "No scheduled activities".</li>
+      </ol>
+      <p class="tag">Iteration 2 · Related: US-006, US-013</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Feature area 4: Shared photo gallery and coordination ============ -->
+
+<section class="sheet" id="us-016">
+  <div class="head"><span class="id">US-016</span><h1>Upload trip photos and videos</h1><span class="role">Trip Member · Non-Technical Attendee · Trip Organizer</span></div>
+  <div class="body">
+    <div class="screens">
+      <div class="shot"><div class="ph">
+        <div class="sb"><span>9:41</span><span>●●● ▮</span></div>
+        <div class="nav"><span>‹ Barcelona</span><span></span></div>
+        <h2>Photos</h2>
+        <div class="alert rel" style="height:110px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center"><b>Add photos and videos</b><span class="sm">Drag files here or choose from your gallery</span><span class="chip dark">Choose files</span><b class="m" style="top:6px">1</b></div>
+        <p class="sm muted">JPEG, PNG or MP4 · up to 25 MB each · full quality</p>
+        <div class="grid3"><div class="img"></div><div class="img"></div><div class="img"></div><div class="img"></div><div class="img"></div><div class="img"></div></div>
+      </div><span>Pick multiple files</span></div>
+
+      <div class="shot"><div class="ph">
+        <div class="sb"><span>9:41</span><span>●●● ▮</span></div>
+        <h2>Uploading 4 files</h2>
+        <div class="rel"><div class="row"><span>beach-1.jpg</span><span>100%</span></div><div class="bar"><i style="width:100%"></i></div><b class="m" style="top:-4px;right:-6px">3</b></div>
+        <div><div class="row"><span>beach-2.jpg</span><span>64%</span></div><div class="bar"><i style="width:64%"></i></div></div>
+        <div><div class="row"><span>sunset.mp4</span><span>12%</span></div><div class="bar"><i style="width:12%"></i></div></div>
+        <div class="alert rel"><b>long-video.mov is too big (180 MB).</b> Files need to be 25 MB or less.<b class="m" style="top:6px">2</b></div>
+        <div class="btn sec" style="margin-top:auto">Cancel</div>
+      </div><span>Progress and size check</span></div>
+
+      <div class="shot"><div class="ph">
+        <div class="sb"><span>9:41</span><span>●●● ▮</span></div>
+        <div class="nav"><span>‹ Barcelona</span><span></span></div>
+        <h2>Photos</h2>
+        <span class="lbl rel">Just added<b class="m" style="right:-6px;top:-3px">4</b></span>
+        <div class="grid3"><div class="img" style="outline:2px solid #222"></div><div class="img" style="outline:2px solid #222"></div><div class="img" style="outline:2px solid #222"></div><div class="img"></div><div class="img"></div><div class="img"></div><div class="img"></div><div class="img"></div><div class="img"></div></div>
+        <div class="btn big" style="margin-top:auto">+ Add photos</div>
+      </div><span>New photos appear right away</span></div>
+    </div>
+    <div class="notes">
+      <p class="story">As a Trip Member, I want to upload full-resolution photos and videos, so our media isn't compressed or scattered in chats.</p>
+      <h3>Acceptance criteria</h3>
+      <ol>
+        <li><b class="m">1</b>Multi-file drag-and-drop or gallery picker (JPEG, PNG, MP4).</li>
+        <li><b class="m">2</b>Files over the limit (25 MB) are rejected with a clear message.</li>
+        <li><b class="m">3</b>Progress shown while uploading.</li>
+        <li><b class="m">4</b>Finished uploads show up in the gallery immediately.</li>
+      </ol>
+      <p class="tag">Related: US-003, US-017</p>
+    </div>
+  </div>
+</section>
+
+<section class="sheet" id="us-017">
+  <div class="head"><span class="id">US-017</span><h1>Browse the shared photo gallery</h1><span class="role">Trip Member · Non-Technical Attendee</span></div>
+  <div class="body">
+    <div class="screens">
+      <div class="shot"><div class="ph">
+        <div class="sb"><span>9:41</span><span>●●● ▮</span></div>
+        <div class="nav"><span>‹ Barcelona</span><span></span></div>
+        <h2>Photos · 128</h2>
+        <span class="lbl rel">Today<b class="m" style="right:-6px;top:-3px">1</b></span>
+        <div class="grid3"><div class="img"></div><div class="img"></div><div class="img"></div><div class="img"></div><div class="img"></div></div>
+        <span class="lbl">Yesterday</span>
+        <div class="grid3"><div class="img"></div><div class="img"></div><div class="img"></div><div class="img"></div><div class="img"></div><div class="img"></div></div>
+        <div class="tabs"><span>Home</span><span>Budget</span><span>Calendar</span><span class="on">Photos</span></div>
+      </div><span>Grid, newest first</span></div>
+
+      <div class="shot"><div class="ph dark" style="background:#222;color:#fff">
+        <div class="row"><span>✕</span><span class="sm">12 of 128</span><span class="chip rel" style="color:#fff;border-color:#fff">⤓ Download<b class="m" style="top:-10px;right:-10px">3</b></span></div>
+        <div class="img" style="flex:1;margin:10px -14px;border-radius:0;background:#555"></div>
+        <div class="row rel" style="font-size:20px"><span>‹</span><span class="sm">Swipe for next</span><span>›</span><b class="m" style="top:-14px">2</b></div>
+        <p class="sm" style="color:#ccc">Maria · Jun 14, 18:42</p>
+      </div><span>Full-screen viewer</span></div>
+    </div>
+    <div class="notes">
+      <p class="story">As a Non-Technical Attendee, I want to tap photos in a simple grid and open them full screen, so I can enjoy memories without confusing navigation.</p>
+      <h3>Acceptance criteria</h3>
+      <ol>
+        <li><b class="m">1</b>Thumbnails in a responsive grid, newest first.</li>
+        <li><b class="m">2</b>Tapping opens a full-screen view with swipe navigation.</li>
+        <li><b class="m">3</b>Accessible download for the original file.</li>
+      </ol>
+      <p class="tag">Related: US-006, US-016</p>
+    </div>
+  </div>
+</section>
+
+<section class="sheet" id="us-018">
+  <div class="head"><span class="id">US-018</span><h1>Recent trip activity feed</h1><span class="role">Trip Member · Trip Organizer</span></div>
+  <div class="body">
+    <div class="screens">
+      <div class="shot"><div class="ph">
+        <div class="sb"><span>9:41</span><span>●●● ▮</span></div>
+        <div class="nav"><span>‹ Trips</span><span class="av">IP</span></div>
+        <h2>Barcelona girls' trip</h2>
+        <div class="grid2"><div class="card fill" style="height:60px"><b>Budget</b></div><div class="card fill" style="height:60px"><b>Calendar</b></div></div>
+        <div class="card rel"><div class="row"><b>Recent activity</b><span class="link">See all</span></div><span>Maria added "Tapas dinner"</span><span class="muted sm">10 minutes ago</span><b class="m" style="top:-8px">1</b></div>
+        <div class="tabs"><span class="on">Home</span><span>Budget</span><span>Calendar</span><span>Photos</span></div>
+      </div><span>On the trip dashboard</span></div>
+
+      <div class="shot"><div class="ph">
+        <div class="sb"><span>9:41</span><span>●●● ▮</span></div>
+        <div class="nav"><span>‹ Barcelona</span><span></span></div>
+        <h2>Recent activity</h2>
+        <div class="row rel"><span class="av">MR</span><span style="flex:1"><b>Maria</b> added expense "Tapas dinner" $180<br><span class="muted sm">10 minutes ago</span></span><span>›</span><b class="m" style="top:-6px;right:-8px">2</b></div>
+        <div class="row rel"><span class="av">AL</span><span style="flex:1"><b>Alex</b> added 12 photos<br><span class="muted sm">1 hour ago</span></span><span>›</span><b class="m" style="top:-6px;right:-8px">3</b></div>
+        <div class="row"><span class="av">IP</span><span style="flex:1"><b>Isa</b> added event "Sagrada Família"<br><span class="muted sm">Yesterday</span></span><span>›</span></div>
+        <div class="row"><span class="av">JD</span><span style="flex:1"><b>Jordan</b> joined the trip<br><span class="muted sm">2 days ago</span></span><span></span></div>
+        <p class="sm muted" style="margin-top:auto">Tap an item to open it in Budget, Calendar or Photos.</p>
+      </div><span>Full feed</span></div>
+    </div>
+    <div class="notes">
+      <p class="story">As a Trip Member, I want a feed of recent changes, so I can see new expenses, plans or photos since my last visit.</p>
+      <h3>Acceptance criteria</h3>
+      <ol>
+        <li><b class="m">1</b>Reachable from the trip dashboard.</li>
+        <li><b class="m">2</b>Each update has a relative time ("10 minutes ago").</li>
+        <li><b class="m">3</b>Tapping an entry opens that item in its tab.</li>
+      </ol>
+      <p class="tag">Release 3 · Related: US-008, US-013, US-016</p>
+    </div>
+  </div>
+</section>
+
+<section class="sheet" id="us-019">
+  <div class="head"><span class="id">US-019</span><h1>Comment on an event or photo</h1><span class="role">Trip Member · Trip Organizer</span></div>
+  <div class="body">
+    <div class="screens">
+      <div class="shot"><div class="ph">
+        <div class="sb"><span>9:41</span><span>●●● ▮</span></div>
+        <div class="nav"><span>‹ Calendar</span><span></span></div>
+        <h2>Sagrada Família</h2>
+        <p>Tue, Jun 14 · 10:00 – 11:30<br>Carrer de Mallorca, 401</p>
+        <span class="lbl rel">Comments (3)<b class="m" style="right:-6px;top:-3px">3</b></span>
+        <div class="row"><span class="av">MR</span><span style="flex:1">Meet at the main entrance? <span class="muted sm">· 9:02</span></span></div>
+        <div class="row"><span class="av">AL</span><span style="flex:1">Tickets are in my email <span class="muted sm">· 9:10</span></span></div>
+        <div class="row rel"><span class="av">IP</span><span style="flex:1">I'll bring water <span class="muted sm">· 9:15</span></span><span class="link sm">Delete</span><b class="m" style="top:-10px;right:-8px">4</b></div>
+        <div class="rel" style="margin-top:auto"><div class="in" style="color:#999">Add a comment…</div><div class="row sm muted" style="margin-top:3px"><span>Short notes only</span><span>0 / 300</span></div><b class="m" style="top:-6px">1</b></div>
+      </div><span>Event comments</span></div>
+
+      <div class="shot"><div class="ph" style="background:#222;color:#fff">
+        <div class="row"><span>✕</span><span class="sm">Photo by Alex</span><span></span></div>
+        <div class="img" style="height:190px;margin:4px -14px;border-radius:0;background:#555"></div>
+        <div class="row"><span class="av" style="border-color:#ccc">MR</span><span style="flex:1">Best sunset of the trip! <span class="sm" style="color:#aaa">· 2h</span></span><span class="sm" style="text-decoration:underline">Remove</span></div>
+        <p class="sm" style="color:#aaa">Organizer can remove any comment.</p>
+        <div class="rel" style="margin-top:auto"><div class="in" style="border-color:#ccc;color:#ddd">Love this one, can you send it to me? I want to print it for…</div><div class="row sm" style="color:#aaa;margin-top:3px"><span></span><span>297 / 300</span></div><b class="m" style="top:-6px">2</b></div>
+      </div><span>Photo comments</span></div>
+    </div>
+    <div class="notes">
+      <p class="story">As a Trip Member, I want to leave short comments on events or photos, so we coordinate details right where the context is.</p>
+      <h3>Acceptance criteria</h3>
+      <ol>
+        <li><b class="m">1</b>Event and photo views have an inline comment box.</li>
+        <li><b class="m">2</b>Comments are limited to 300 characters.</li>
+        <li><b class="m">3</b>Shown in time order with initials and timestamps.</li>
+        <li><b class="m">4</b>Authors delete their own; the organizer can remove any.</li>
+      </ol>
+      <p class="tag">Release 3 · Related: US-013, US-017</p>
+    </div>
+  </div>
+</section>
+
+<script>
+  const id = location.hash.slice(1)
+  if (id) { document.body.classList.add('single'); document.getElementById(id).classList.add('on') }
+</script>
+</body>
+</html>

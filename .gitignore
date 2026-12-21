@@ -1,0 +1,12 @@
+.DS_Store
+.idea/
+*.iml
+.env
+.env.local
+
+# Next.js compiler cache (not covered by Frontend/.gitignore)
+.swc/
+
+# Logs and OS files
+*.log
+Thumbs.db

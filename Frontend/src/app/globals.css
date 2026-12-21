@@ -1,0 +1,67 @@
+@import "tailwindcss";
+
+/* OneTrip design tokens: "Clear sky" — cool greys, white cards and one blue accent.
+   Use the Tailwind names (bg-surface, bg-primary, text-muted-foreground, bg-success-soft...)
+   rather than raw colors so every screen stays consistent.
+   Every text/background pair below meets WCAG 2.1 AA. Light theme only for the MVP. */
+:root {
+  color-scheme: light;
+  --background: #F4F6F9;
+  --foreground: #0F172A;
+  --surface: #FFFFFF;
+  --muted: #EEF1F5;
+  --muted-foreground: #556074;
+  --border: #E1E6ED;
+  --input: #8C96A8;
+  --primary: #2563EB;
+  --primary-hover: #1D4ED8;
+  --primary-foreground: #FFFFFF;
+  --primary-soft: #EAF1FF;
+  --accent: #6D4AE8;
+  --ink: #2E3B4E;
+  --ink-foreground: #F4F6F9;
+  --success: #166534;
+  --success-soft: #E8F7EE;
+  --danger: #B42318;
+  --danger-soft: #FDEEEC;
+  --warning-soft: #FFF6E0;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-soft: var(--primary-soft);
+  --color-accent: var(--accent);
+  --color-ink: var(--ink);
+  --color-ink-foreground: var(--ink-foreground);
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --color-warning-soft: var(--warning-soft);
+  --font-sans: var(--font-inter);
+  --font-display: var(--font-montserrat);
+  --font-mono: var(--font-jetbrains-mono);
+  --radius-bubble: 20px;
+  --shadow-card: 0 1px 2px rgb(15 23 42 / 0.04), 0 4px 16px rgb(15 23 42 / 0.04);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+}
+
+/* Topographic contour lines for the brand panel and trips without a cover photo.
+   Every line starts and ends at the same height, so the 400px tiles join without seams. */
+.bg-topo {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400' viewBox='0 0 400 400' fill='none' stroke='%23ffffff' stroke-opacity='0.14' stroke-width='1.2'%3E%3Cpath d='M0 70C60 70 140 44 200 44S340 70 400 70'/%3E%3Cpath d='M0 100C60 100 140 70 200 70S340 100 400 100'/%3E%3Cpath d='M0 130C60 130 140 96 200 96S340 130 400 130'/%3E%3Cpath d='M0 270C60 270 140 296 200 296S340 270 400 270'/%3E%3Cpath d='M0 300C60 300 140 330 200 330S340 300 400 300'/%3E%3Cpath d='M0 330C60 330 140 364 200 364S340 330 400 330'/%3E%3Cellipse cx='290' cy='200' rx='34' ry='22'/%3E%3Cellipse cx='290' cy='200' rx='62' ry='40'/%3E%3Cellipse cx='290' cy='200' rx='92' ry='58'/%3E%3Cellipse cx='90' cy='200' rx='26' ry='16'/%3E%3Cellipse cx='90' cy='200' rx='50' ry='32'/%3E%3C/svg%3E");
+  background-size: 400px 400px;
+}

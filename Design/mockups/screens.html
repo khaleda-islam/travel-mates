@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OneTrip screen mockups</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,800;1,800&family=Inter:wght@400;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+  /* Final palette: Fresh sage and lake, mid lake third card, all text near-black.
+     Open with #trip-list, #trip-home or #today to show a single screen. */
+  :root {
+    --bg: #F6F5EE;
+    --ink: #151915;
+    --ink-2: #4F544C;
+    --sage: #A9CB8E;
+    --lake: #8FBAD6;
+    --lake-mid: #BFD7E5;
+    --highlight: #D4E6C4;
+    --button: #7FAE6A;
+    --chip: #E8E7DD;
+    --surface: #FFFFFF;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #1B1E1B; color: var(--ink); font-family: Inter, sans-serif; padding: 48px; display: flex; gap: 40px; justify-content: center; }
+  body.single { padding: 0; display: block; background: var(--bg); }
+  body.single .phone:not(.on) { display: none; }
+  body.single .phone { border-radius: 0; }
+  .phone { width: 390px; height: 844px; background: var(--bg); border-radius: 44px; overflow: hidden; display: flex; flex-direction: column; }
+  .status { height: 54px; display: flex; align-items: center; justify-content: space-between; padding: 0 30px; font-weight: 600; font-size: 15px; }
+  .screen { flex: 1; padding: 8px 22px 14px; display: flex; flex-direction: column; gap: 16px; overflow: hidden; }
+  .topbar { display: flex; justify-content: space-between; align-items: center; }
+  .crumb { font: 500 11px "JetBrains Mono", monospace; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-2); }
+  .me { width: 40px; height: 40px; border-radius: 50%; background: var(--lake); display: grid; place-items: center; font: 800 14px Montserrat; }
+  h1 { font: 800 40px/1.02 Montserrat, sans-serif; letter-spacing: -.02em; }
+  .hl { background: var(--highlight); padding: 0 6px; border-radius: 6px; font-style: italic; }
+  .sub { font-size: 15px; color: var(--ink-2); line-height: 1.45; }
+  .card { border-radius: 28px; padding: 18px 20px; display: flex; flex-direction: column; gap: 6px; }
+  .card h2 { font: 800 26px/1.05 Montserrat; }
+  .card p { font-size: 13.5px; line-height: 1.4; }
+  .num { font: 500 11px "JetBrains Mono", monospace; opacity: .8; }
+  .sage { background: var(--sage); }
+  .lake { background: var(--lake); }
+  .lake-mid { background: var(--lake-mid); }
+  .row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .faces { display: flex; }
+  .faces span { width: 32px; height: 32px; border-radius: 50%; margin-left: -6px; display: grid; place-items: center; font: 800 10px Montserrat; background: var(--bg); border: 2px solid var(--sage); }
+  .faces span:first-child { margin-left: 0; }
+  .lake .faces span { border-color: var(--lake); }
+  .pill { display: inline-flex; align-items: center; padding: 8px 16px; border-radius: 999px; font-weight: 600; font-size: 13px; background: var(--bg); }
+  .chips { display: flex; gap: 8px; }
+  .chip { padding: 8px 14px; border-radius: 999px; font-weight: 600; font-size: 13px; background: var(--chip); }
+  .chip.action { background: var(--button); }
+  .cta { margin-top: auto; height: 60px; border-radius: 999px; background: var(--button); font: 800 18px Montserrat; display: flex; align-items: center; justify-content: center; }
+  .home-bar { height: 5px; width: 134px; background: var(--ink); border-radius: 3px; margin: 0 auto 8px; flex-shrink: 0; }
+  /* Trip home */
+  .big { font: 800 30px/1 Montserrat; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .square { aspect-ratio: 1 / 1; justify-content: space-between; }
+  .photos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; }
+  .photos i { aspect-ratio: 1; border-radius: 10px; background: rgba(255,255,255,.6); }
+  .tabs { margin-top: auto; background: var(--surface); border-radius: 999px; height: 64px; display: flex; align-items: center; justify-content: space-around; padding: 0 8px; }
+  .tabs div { font-weight: 600; font-size: 12px; color: var(--ink-2); display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 8px 14px; border-radius: 999px; }
+  .tabs div.on { background: var(--sage); color: var(--ink); }
+  .tabs b { font-size: 18px; line-height: 1; }
+  /* Today */
+  .label { font: 800 14px Montserrat; }
+  .timeline { display: flex; flex-direction: column; gap: 8px; }
+  .slot { display: flex; gap: 12px; align-items: center; background: var(--surface); border-radius: 20px; padding: 12px 14px; }
+  .slot time { font: 500 12px "JetBrains Mono", monospace; color: var(--ink-2); min-width: 44px; }
+  .slot b { font: 800 15px Montserrat; display: block; }
+  .slot small { font-size: 12px; color: var(--ink-2); }
+  .dot { width: 10px; height: 10px; border-radius: 50%; margin-left: auto; flex-shrink: 0; }
+  .scroller { display: flex; gap: 10px; margin-right: -22px; }
+  .mini { min-width: 150px; border-radius: 24px; padding: 14px 16px; }
+  .mini h3 { font: 800 18px Montserrat; }
+  .mini p { font-size: 12px; margin-top: 4px; }
+</style>
+</head>
+<body>
+
+<!-- 1. Trip list / dashboard (T-005) -->
+<section class="phone" id="trip-list">
+  <div class="status"><span>9:41</span><span>●●● ▮</span></div>
+  <div class="screen">
+    <div class="topbar"><span class="crumb">Trips / All</span><div class="me">IP</div></div>
+    <h1>Where to <span class="hl">next?</span></h1>
+    <p class="sub">One place for your group's plans, costs and photos.</p>
+    <div class="card sage">
+      <span class="num">01 · In 12 days</span>
+      <h2>Barcelona girls' trip</h2>
+      <p>Jun 12 – 19 · Budget, calendar, 128 photos</p>
+      <div class="row"><div class="faces"><span>IP</span><span>MR</span><span>AL</span><span>+3</span></div><span class="pill">Open</span></div>
+    </div>
+    <div class="card lake">
+      <span class="num">02 · August</span>
+      <h2>Cabin weekend</h2>
+      <div class="row"><p>Aug 2 – 4 · 4 members</p><div class="faces"><span>IP</span><span>JD</span><span>+2</span></div></div>
+    </div>
+    <div class="card lake-mid">
+      <span class="num">03 · Planning</span>
+      <h2>Mom's 60th in Lisbon</h2>
+      <p>Dates not set yet · 2 invites pending</p>
+    </div>
+    <div class="cta">+ New trip</div>
+  </div>
+  <div class="home-bar"></div>
+</section>
+
+<!-- 2. Trip home: Budget, Calendar, Gallery (US-003) -->
+<section class="phone" id="trip-home">
+  <div class="status"><span>9:41</span><span>●●● ▮</span></div>
+  <div class="screen">
+    <div class="topbar"><span class="crumb">‹ Trips / Barcelona</span><div class="me">IP</div></div>
+    <h1>Barcelona,<br><span class="hl">baby.</span></h1>
+    <div class="chips">
+      <span class="chip">Jun 12 – 19</span>
+      <span class="chip">6 going</span>
+      <span class="chip action">+ Invite</span>
+    </div>
+    <div class="card sage">
+      <span class="num">01 · Budget</span>
+      <div class="row"><h2>You're owed</h2><span class="big">$42.50</span></div>
+      <p>Last: Tapas dinner · $180 split 6 ways</p>
+    </div>
+    <div class="grid2">
+      <div class="card lake square">
+        <span class="num">02 · Calendar</span>
+        <div><p>Next up · Tue 10:00</p><h2 style="font-size:21px">Sagrada Família</h2></div>
+      </div>
+      <div class="card lake-mid square">
+        <span class="num">03 · Gallery</span>
+        <div class="photos"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <p style="font-weight:600">128 photos</p>
+      </div>
+    </div>
+    <div class="tabs">
+      <div class="on"><b>⌂</b>Home</div><div><b>$</b>Budget</div><div><b>▦</b>Calendar</div><div><b>◩</b>Photos</div>
+    </div>
+  </div>
+  <div class="home-bar"></div>
+</section>
+
+<!-- 3. Today view during the trip (future: US-015) -->
+<section class="phone" id="today">
+  <div class="status"><span>9:41</span><span>●●● ▮</span></div>
+  <div class="screen">
+    <div class="topbar"><span class="crumb">Today / Tue Jun 14</span><div class="me">IP</div></div>
+    <h1>Morning,<br>Isa. <span class="hl">Day 3.</span></h1>
+    <div class="card lake">
+      <span class="num">Next up · in 45 min</span>
+      <h2>Sagrada Família</h2>
+      <p>10:00 – 11:30 · Carrer de Mallorca, 401</p>
+      <div class="row"><div class="faces"><span>IP</span><span>MR</span><span>AL</span><span>+3</span></div><span class="pill">Directions</span></div>
+    </div>
+    <span class="label">Later today</span>
+    <div class="timeline">
+      <div class="slot"><time>13:30</time><div><b>Lunch at La Boqueria</b><small>Shared cost · $96</small></div><span class="dot" style="background:var(--sage)"></span></div>
+      <div class="slot"><time>18:00</time><div><b>Bunkers del Carmel</b><small>Sunset · bring snacks</small></div><span class="dot" style="background:var(--lake)"></span></div>
+    </div>
+    <span class="label">Your trips</span>
+    <div class="scroller">
+      <div class="mini sage"><h3>Barcelona</h3><p>Owed $42.50</p></div>
+      <div class="mini lake-mid"><h3>Lisbon</h3><p>Planning</p></div>
+      <div class="mini" style="background:var(--chip)"><h3>+ New</h3><p>Start a trip</p></div>
+    </div>
+  </div>
+  <div class="home-bar"></div>
+</section>
+
+<script>
+  const id = location.hash.slice(1)
+  if (id) { document.body.classList.add('single'); document.getElementById(id).classList.add('on') }
+</script>
+</body>
+</html>
