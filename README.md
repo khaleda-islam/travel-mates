@@ -10,16 +10,11 @@ Travel Mates brings together a Next.js web interface, a Spring Boot REST API sec
 
 ### Try the demo
 
-Sign in to the live demo with this shared test account:
+Sign in to the live demo with this shared test account, Please use the test account above. New sign-ups need email verification, and the demo's verification emails go to a private test inbox (Mailpit) instead of real email addresses, so a new account cannot be verified.
 
 | Email | Password |
 |---|---|
 | `mhasan@gmail.com` | `12345678` |
-
-> **Demo notice:**
-> - Please use the test account above. New sign-ups need email verification, and the demo's verification emails go to a private test inbox (Mailpit) instead of real email addresses, so a new account cannot be verified.
-> - The test account is shared, so other visitors can see and change its trips. Do not enter personal or sensitive information.
-> - The app runs on Railway's trial plan and may be offline when the trial credit runs out.
 
 ---
 
