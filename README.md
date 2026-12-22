@@ -6,9 +6,20 @@ Travel Mates brings together a Next.js web interface, a Spring Boot REST API sec
 
 | Live demo | Source code | Deployment guide |
 |---|---|---|
-| [frontend-production-e0cb3c87.up.railway.app](https://frontend-production-e0cb3c87.up.railway.app/) | [khaleda-islam/travel-mates](https://github.com/khaleda-islam/travel-mates) | [Railway deployment guide](DOCS/06_project_setup_guide/railway-deployment.md) |
+| [Open the app](https://frontend-production-e0cb3c87.up.railway.app/) | [github.com/khaleda-islam/travel-mates](https://github.com/khaleda-islam/travel-mates) | [Railway deployment guide](https://github.com/khaleda-islam/travel-mates/blob/main/DOCS/06_project_setup_guide/railway-deployment.md) |
 
-> **Demo notice:** The app is hosted on Railway's trial plan, so it may be unavailable if the trial credit runs out. Use demo or non-identifying details only. Verification emails are not sent to real inboxes: they are captured in a protected demo inbox (Mailpit), so a new account can only be verified by someone with access to it. Contact the project owner for access.
+### Try the demo
+
+Sign in to the live demo with this shared test account:
+
+| Email | Password |
+|---|---|
+| `mhasan@gmail.com` | `12345678` |
+
+> **Demo notice:**
+> - Please use the test account above. New sign-ups need email verification, and the demo's verification emails go to a private test inbox (Mailpit) instead of real email addresses, so a new account cannot be verified.
+> - The test account is shared, so other visitors can see and change its trips. Do not enter personal or sensitive information.
+> - The app runs on Railway's trial plan and may be offline when the trial credit runs out.
 
 ---
 
@@ -227,7 +238,7 @@ travel-mates/
 ## Further Documentation
 
 - [Project Setup Guide](DOCS/06_project_setup_guide/06_project_setup_guide.md)
-- [Railway Deployment Guide](DOCS/06_project_setup_guide/railway-deployment.md)
+- [Railway Deployment Guide](https://github.com/khaleda-islam/travel-mates/blob/main/DOCS/06_project_setup_guide/railway-deployment.md)
 - [Final Technical Report](DOCS/OneTrip%20-%20Final%20Technical%20Report.md)
 - [MVP Specification](specs/specs.md)
 - [Design Notes](Design/README.md)
